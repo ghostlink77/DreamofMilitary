@@ -70,7 +70,7 @@ public class DangZik : MonoBehaviour, IMinigame
 
     private void Update()
     {
-        if (!_isPlaying)
+        if (!_isPlaying || SettingsMenu.BlocksGameplayInput)
         {
             return;
         }

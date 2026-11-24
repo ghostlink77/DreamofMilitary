@@ -93,7 +93,7 @@ public class PushUp : MonoBehaviour, IMinigame
         _isPushingDown = true;
         UpdateUI(_isPushingDown);
 
-        while (_isPlaying && !MouseInputManager.Instance.IsClickUp())
+        while (_isPlaying && (SettingsMenu.BlocksGameplayInput || MouseInputManager.Instance.IsClickHeld()))
         {
             yield return null;
         }

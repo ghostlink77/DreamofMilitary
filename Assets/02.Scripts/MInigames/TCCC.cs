@@ -66,7 +66,7 @@ public class TCCC : MonoBehaviour, IMinigame
 
     private void Update()
     {
-        if (!_isPlaying) return;
+        if (!_isPlaying || SettingsMenu.BlocksGameplayInput) return;
         if (Mouse.current == null) return;
 
         // 1. New Input System 기반 마우스 감지

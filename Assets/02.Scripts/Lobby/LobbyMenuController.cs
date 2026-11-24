@@ -1,6 +1,5 @@
 using DreamOfMilitary.Progression;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using DreamOfMilitary.Audio;
 
@@ -17,11 +16,7 @@ public sealed class LobbyMenuController : MonoBehaviour
     [Header("Menu")]
     [SerializeField] private Button stageButton;
     [SerializeField] private Button settingButton;
-    [SerializeField] private Button exitButton;
-    [SerializeField] private Button resetPlayerPrefsButton;
-    [SerializeField] private GameObject settingBlackBack;
-    [SerializeField] private Slider bgmVolumeSlider;
-    [SerializeField] private Slider sfxVolumeSlider;
+    [SerializeField] private SettingsMenu settingsMenu;
     [SerializeField] private Slider pointSlider;
     [SerializeField] private Text pointText;
     [SerializeField] private Text stageButtonText;
@@ -32,11 +27,8 @@ public sealed class LobbyMenuController : MonoBehaviour
 
     private void Awake()
     {
-        settingBlackBack.SetActive(false);
         stageButton.onClick.AddListener(OnStageButtonClicked);
-        settingButton.onClick.AddListener(OpenSettings);
-        exitButton.onClick.AddListener(CloseSettings);
-        resetPlayerPrefsButton.onClick.AddListener(ResetPlayerPrefs);
+        settingButton.onClick.AddListener(settingsMenu.OpenFromButton);
     }
 
     private void Start()
@@ -45,7 +37,6 @@ public sealed class LobbyMenuController : MonoBehaviour
 
         RefreshRankUI(gameState.CurrentRank);
         serviceMonthsText.text = $"복무 {gameState.ServiceMonths}개월 차";
-        GameAudioController.Instance?.BindVolumeSliders(bgmVolumeSlider, sfxVolumeSlider);
 
         var routineFlow = DreamOfMilitary.Routine.RoutineFlowController.Instance;
         _canTakeExam = routineFlow.RefreshLobbyPointUI(pointSlider, pointText);
@@ -60,9 +51,7 @@ public sealed class LobbyMenuController : MonoBehaviour
     private void OnDestroy()
     {
         stageButton.onClick.RemoveListener(OnStageButtonClicked);
-        settingButton.onClick.RemoveListener(OpenSettings);
-        exitButton.onClick.RemoveListener(CloseSettings);
-        resetPlayerPrefsButton.onClick.RemoveListener(ResetPlayerPrefs);
+        settingButton.onClick.RemoveListener(settingsMenu.OpenFromButton);
     }
 
     private void RefreshRankUI(MilitaryRank rank)
@@ -88,26 +77,5 @@ public sealed class LobbyMenuController : MonoBehaviour
         {
             routineFlow.BeginRoutine(miniGameSceneName);
         }
-    }
-
-    private void OpenSettings()
-    {
-        GameAudioController.Instance?.PlayUiClick();
-        settingBlackBack.SetActive(true);
-    }
-
-    private void CloseSettings()
-    {
-        GameAudioController.Instance?.PlayUiClick();
-        settingBlackBack.SetActive(false);
-    }
-
-    private void ResetPlayerPrefs()
-    {
-        PlayerPrefs.DeleteAll();
-        PlayerPrefs.Save();
-
-        GameState.Instance.ResetAfterPlayerPrefsClear();
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }
