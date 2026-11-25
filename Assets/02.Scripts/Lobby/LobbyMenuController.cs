@@ -23,6 +23,8 @@ public sealed class LobbyMenuController : MonoBehaviour
     [SerializeField] private Sprite promotionExamButtonSprite;
     [SerializeField] private string miniGameSceneName = "SampleMiniGameScene";
 
+    public bool CanTakeExam => _canTakeExam;
+
     private bool _canTakeExam;
 
     private void Awake()

@@ -17,7 +17,8 @@ namespace DreamOfMilitary.Routine
     public enum RoutineRunMode
     {
         Routine = 0,
-        Exam = 1
+        Exam = 1,
+        Training = 2
     }
 
     [Flags]

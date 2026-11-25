@@ -155,6 +155,15 @@ namespace DreamOfMilitary.Progression
             return true;
         }
 
+        public void SetProgressFromDeveloperTools(int totalPoints, MilitaryRank rank)
+        {
+            TotalPoints = Mathf.Max(0, totalPoints);
+            CurrentRank = (MilitaryRank)Mathf.Clamp((int)rank,
+                (int)MilitaryRank.PrivateSecondClass, (int)MilitaryRank.Sergeant);
+            SaveProgress();
+            StateChanged?.Invoke(CaptureSnapshot());
+        }
+
         public void ResetForNewGame()
         {
             InitializeFromStartingValues();

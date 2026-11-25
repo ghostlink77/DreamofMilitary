@@ -1,6 +1,7 @@
 using DreamOfMilitary.Routine;
 using DreamOfMilitary.Audio;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem; // New Input System
@@ -36,6 +37,8 @@ public class TCCC : MonoBehaviour, IMinigame
     private bool _isStickInitialized;
 
     private Action<MinigameJudgement> _onCompleted;
+
+    public IReadOnlyList<GameObject> TreatmentPreviewTargets => bleedingAreas;
 
     public void Begin(MinigameContext context, Action<MinigameJudgement> onCompleted)
     {

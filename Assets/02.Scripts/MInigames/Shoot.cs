@@ -55,7 +55,6 @@ public sealed class Shoot : MonoBehaviour, IMinigame
     private int _maxTargetCount;
     private float _targetExposureSeconds;
     private float _targetExpiresAt;
-    private float _gameEndsAt;
     private RectTransform[] _targetRects;
     private Vector2[] _targetRaisedPositions;
     private Graphic[] _targetGraphics;
@@ -85,7 +84,6 @@ public sealed class Shoot : MonoBehaviour, IMinigame
         _hitTargetCount = 0;
         _appearedTargetCount = 0;
         _targetExposureSeconds = Mathf.Max(0.05f, _targetExposureSeconds);
-        _gameEndsAt = Time.time + context.TimeLimitSeconds;
         _currentTargetIndex = -1;
         _currentTargetHit = false;
         _targetMotionState = TargetMotionState.Hidden;
@@ -116,12 +114,6 @@ public sealed class Shoot : MonoBehaviour, IMinigame
         }
 
         UpdateCursorPosition();
-
-        // 최종 제한시간 판정은 SurviveUntilLimit 규칙을 사용하는 RoutineRunner가 담당한다.
-        if (Time.time >= _gameEndsAt)
-        {
-            return;
-        }
 
         UpdateTargetMotion();
 
