@@ -151,7 +151,27 @@ public sealed class LobbyCharacterDialogue : MonoBehaviour, IPointerClickHandler
         var top = canvasRect.InverseTransformPoint(rectTransform.TransformPoint(
             new Vector3(characterRect.center.x, characterRect.yMax)));
         var position = new Vector2(canvasRect.rect.xMax - bubble.rect.width - 24f, Mathf.Lerp(center.y, top.y, 0.5f));
-        if (GameState.Instance.CurrentRank == MilitaryRank.PrivateSecondClass) position.x -= 64f;
+        var rank = GameState.Instance.CurrentRank;
+        if (rank == MilitaryRank.PrivateSecondClass)
+        {
+            position.x -= 64f;
+        }
+        else
+        {
+            // Face positions within each rank's aspect-fitted sprite rectangle.
+            var faceAnchor = rank switch
+            {
+                MilitaryRank.PrivateFirstClass => new Vector2(0.87f, 0.595f),
+                MilitaryRank.Corporal => new Vector2(0.58f, 0.875f),
+                MilitaryRank.Sergeant => new Vector2(0.58f, 0.595f),
+                _ => new Vector2(0.5f, 0.75f)
+            };
+            var face = canvasRect.InverseTransformPoint(rectTransform.TransformPoint(new Vector3(
+                Mathf.Lerp(characterRect.xMin, characterRect.xMax, faceAnchor.x),
+                Mathf.Lerp(characterRect.yMin, characterRect.yMax, faceAnchor.y))));
+            // The left-pointing tail is 52% below the bubble's top edge.
+            position = (Vector2)face + new Vector2(28f, bubble.rect.height * 0.52f);
+        }
         var bounds = canvasRect.rect;
         position.x = Mathf.Clamp(position.x, bounds.xMin + 12f, bounds.xMax - bubble.rect.width - 12f);
         position.y = Mathf.Clamp(position.y, bounds.yMin + bubble.rect.height + 12f, bounds.yMax - 12f);

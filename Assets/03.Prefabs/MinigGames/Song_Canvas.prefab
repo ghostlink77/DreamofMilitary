@@ -32,10 +32,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5879958788420196528}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 450, y: 79.99997}
+  m_SizeDelta: {x: -60, y: -20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6299754495914140106
 CanvasRenderer:
@@ -69,14 +69,14 @@ MonoBehaviour:
     m_Font: {fileID: 12800000, guid: dd0b0ce38782d6f4a81b42d891f9bcdc, type: 3}
     m_FontSize: 37
     m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 3
-    m_MaxSize: 50
+    m_BestFit: 1
+    m_MinSize: 24
+    m_MaxSize: 37
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
+    m_HorizontalOverflow: 1
+    m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: "\uC544\uC544 \uB2E4\uC2DC \uC120 \uC774 \uB545\uC5D0 \uB2F9\uC2E0 \uB2EE\uC740
     \uD478\uB978 \uC18C\uB098\uBB34"
@@ -243,6 +243,7 @@ GameObject:
   - component: {fileID: 8289878508390351730}
   - component: {fileID: 1431933976565074064}
   - component: {fileID: 890694341558093097}
+  - component: {fileID: 2360926342494454390}
   m_Layer: 5
   m_Name: Song_Button (4)
   m_TagString: Untagged
@@ -263,12 +264,12 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5177268861489133370}
-  m_Father: {fileID: 150887497872729717}
+  m_Father: {fileID: 2074596775257217343}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -336, y: -345}
-  m_SizeDelta: {x: 510.3117, y: 111.5136}
+  m_AnchoredPosition: {x: 0, y: -260}
+  m_SizeDelta: {x: 1024, y: 88}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4479051855574366583
 CanvasRenderer:
@@ -366,6 +367,94 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SongPhraseButton
   button: {fileID: 1431933976565074064}
   phraseText: {fileID: 2864037009077600342}
+--- !u!114 &2360926342494454390
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1896739133884487571}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
+  m_IgnoreLayout: 0
+  m_MinWidth: -1
+  m_MinHeight: 88
+  m_PreferredWidth: -1
+  m_PreferredHeight: 88
+  m_FlexibleWidth: -1
+  m_FlexibleHeight: 0
+  m_LayoutPriority: 1
+--- !u!1 &2339560464928877231
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2074596775257217343}
+  - component: {fileID: 2290003182254497735}
+  m_Layer: 5
+  m_Name: PhraseList
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2074596775257217343
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2339560464928877231}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2305141857919995108}
+  - {fileID: 3323677074872366943}
+  - {fileID: 4272318755920780627}
+  - {fileID: 5879958788420196528}
+  - {fileID: 1067485953689716425}
+  - {fileID: 3591896638950932664}
+  m_Father: {fileID: 150887497872729717}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.1, y: 0.5}
+  m_AnchorMax: {x: 0.9, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -70}
+  m_SizeDelta: {x: 0, y: 440}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2290003182254497735
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2339560464928877231}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.VerticalLayoutGroup
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 4
+  m_Spacing: 16
+  m_ChildForceExpandWidth: 1
+  m_ChildForceExpandHeight: 0
+  m_ChildControlWidth: 1
+  m_ChildControlHeight: 1
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
 --- !u!1 &2682055783117289165
 GameObject:
   m_ObjectHideFlags: 0
@@ -379,13 +468,14 @@ GameObject:
   - component: {fileID: 5142831616206688032}
   - component: {fileID: 1029374359896401790}
   - component: {fileID: 3345739671733242894}
+  - component: {fileID: 927571419722053169}
   m_Layer: 5
   m_Name: Song_Button (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &3323677074872366943
 RectTransform:
   m_ObjectHideFlags: 0
@@ -399,12 +489,12 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8573533271968331872}
-  m_Father: {fileID: 150887497872729717}
+  m_Father: {fileID: 2074596775257217343}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 238.38916, y: -5}
-  m_SizeDelta: {x: 510.3117, y: 111.5136}
+  m_AnchoredPosition: {x: 0, y: 52}
+  m_SizeDelta: {x: 1024, y: 88}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4802354558515034113
 CanvasRenderer:
@@ -502,6 +592,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SongPhraseButton
   button: {fileID: 1029374359896401790}
   phraseText: {fileID: 6059353972785180047}
+--- !u!114 &927571419722053169
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2682055783117289165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
+  m_IgnoreLayout: 0
+  m_MinWidth: -1
+  m_MinHeight: 88
+  m_PreferredWidth: -1
+  m_PreferredHeight: 88
+  m_FlexibleWidth: -1
+  m_FlexibleHeight: 0
+  m_LayoutPriority: 1
 --- !u!1 &3927434589941042470
 GameObject:
   m_ObjectHideFlags: 0
@@ -534,10 +644,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2305141857919995108}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 450, y: 79.99997}
+  m_SizeDelta: {x: -60, y: -20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1964969155621890810
 CanvasRenderer:
@@ -571,14 +681,14 @@ MonoBehaviour:
     m_Font: {fileID: 12800000, guid: dd0b0ce38782d6f4a81b42d891f9bcdc, type: 3}
     m_FontSize: 37
     m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 3
-    m_MaxSize: 50
+    m_BestFit: 1
+    m_MinSize: 24
+    m_MaxSize: 37
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
+    m_HorizontalOverflow: 1
+    m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: "\uC544\uC544 \uB2E4\uC2DC \uC120 \uC774 \uB545\uC5D0 \uB2F9\uC2E0 \uB2EE\uC740
     \uD478\uB978 \uC18C\uB098\uBB34"
@@ -614,10 +724,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1067485953689716425}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 450, y: 79.99997}
+  m_SizeDelta: {x: -60, y: -20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7908346282391863328
 CanvasRenderer:
@@ -651,14 +761,14 @@ MonoBehaviour:
     m_Font: {fileID: 12800000, guid: dd0b0ce38782d6f4a81b42d891f9bcdc, type: 3}
     m_FontSize: 37
     m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 3
-    m_MaxSize: 50
+    m_BestFit: 1
+    m_MinSize: 24
+    m_MaxSize: 37
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
+    m_HorizontalOverflow: 1
+    m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: "\uC544\uC544 \uB2E4\uC2DC \uC120 \uC774 \uB545\uC5D0 \uB2F9\uC2E0 \uB2EE\uC740
     \uD478\uB978 \uC18C\uB098\uBB34"
@@ -675,13 +785,14 @@ GameObject:
   - component: {fileID: 6560320275214028289}
   - component: {fileID: 9025960677057130978}
   - component: {fileID: 6114796574164061823}
+  - component: {fileID: 2626304038241995994}
   m_Layer: 5
   m_Name: Song_Button (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &5879958788420196528
 RectTransform:
   m_ObjectHideFlags: 0
@@ -695,12 +806,12 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5335532197660969857}
-  m_Father: {fileID: 150887497872729717}
+  m_Father: {fileID: 2074596775257217343}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 238.38916, y: -175}
-  m_SizeDelta: {x: 510.3117, y: 111.5136}
+  m_AnchoredPosition: {x: 0, y: -156}
+  m_SizeDelta: {x: 1024, y: 88}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &218374574632741996
 CanvasRenderer:
@@ -798,6 +909,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SongPhraseButton
   button: {fileID: 9025960677057130978}
   phraseText: {fileID: 3697062405697711744}
+--- !u!114 &2626304038241995994
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5270047619697395776}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
+  m_IgnoreLayout: 0
+  m_MinWidth: -1
+  m_MinHeight: 88
+  m_PreferredWidth: -1
+  m_PreferredHeight: 88
+  m_FlexibleWidth: -1
+  m_FlexibleHeight: 0
+  m_LayoutPriority: 1
 --- !u!1 &5959413643325348326
 GameObject:
   m_ObjectHideFlags: 0
@@ -830,10 +961,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 4272318755920780627}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 450, y: 79.99997}
+  m_SizeDelta: {x: -60, y: -20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6547579459971860288
 CanvasRenderer:
@@ -867,14 +998,14 @@ MonoBehaviour:
     m_Font: {fileID: 12800000, guid: dd0b0ce38782d6f4a81b42d891f9bcdc, type: 3}
     m_FontSize: 37
     m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 3
-    m_MaxSize: 50
+    m_BestFit: 1
+    m_MinSize: 24
+    m_MaxSize: 37
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
+    m_HorizontalOverflow: 1
+    m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: "\uC544\uC544 \uB2E4\uC2DC \uC120 \uC774 \uB545\uC5D0 \uB2F9\uC2E0 \uB2EE\uC740
     \uD478\uB978 \uC18C\uB098\uBB34"
@@ -910,10 +1041,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 3591896638950932664}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 450, y: 79.99997}
+  m_SizeDelta: {x: -60, y: -20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3057322688429563915
 CanvasRenderer:
@@ -947,14 +1078,14 @@ MonoBehaviour:
     m_Font: {fileID: 12800000, guid: dd0b0ce38782d6f4a81b42d891f9bcdc, type: 3}
     m_FontSize: 37
     m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 0
-    m_MaxSize: 50
+    m_BestFit: 1
+    m_MinSize: 24
+    m_MaxSize: 37
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
+    m_HorizontalOverflow: 1
+    m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: "\uC544\uC544 \uB2E4\uC2DC \uC120 \uC774 \uB545\uC5D0 \uB2F9\uC2E0 \uB2EE\uC740
     \uD478\uB978 \uC18C\uB098\uBB34"
@@ -971,13 +1102,14 @@ GameObject:
   - component: {fileID: 7697253791210677382}
   - component: {fileID: 8535249540075335659}
   - component: {fileID: 2630249416166717634}
+  - component: {fileID: 6560507896875993994}
   m_Layer: 5
   m_Name: Song_Button (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &4272318755920780627
 RectTransform:
   m_ObjectHideFlags: 0
@@ -991,12 +1123,12 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 898656649636652005}
-  m_Father: {fileID: 150887497872729717}
+  m_Father: {fileID: 2074596775257217343}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -336, y: -175}
-  m_SizeDelta: {x: 510.3117, y: 111.5136}
+  m_AnchoredPosition: {x: 0, y: -52}
+  m_SizeDelta: {x: 1024, y: 88}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5978238880722950345
 CanvasRenderer:
@@ -1094,6 +1226,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SongPhraseButton
   button: {fileID: 8535249540075335659}
   phraseText: {fileID: 4876974423010070654}
+--- !u!114 &6560507896875993994
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6975225980792966711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
+  m_IgnoreLayout: 0
+  m_MinWidth: -1
+  m_MinHeight: 88
+  m_PreferredWidth: -1
+  m_PreferredHeight: 88
+  m_FlexibleWidth: -1
+  m_FlexibleHeight: 0
+  m_LayoutPriority: 1
 --- !u!1 &7013333293897079636
 GameObject:
   m_ObjectHideFlags: 0
@@ -1128,12 +1280,7 @@ RectTransform:
   m_Children:
   - {fileID: 4804936170144658954}
   - {fileID: 9143854894758911897}
-  - {fileID: 2305141857919995108}
-  - {fileID: 3323677074872366943}
-  - {fileID: 4272318755920780627}
-  - {fileID: 5879958788420196528}
-  - {fileID: 1067485953689716425}
-  - {fileID: 3591896638950932664}
+  - {fileID: 2074596775257217343}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1259,7 +1406,7 @@ MonoBehaviour:
   - {fileID: 6114796574164061823}
   - {fileID: 890694341558093097}
   - {fileID: 7788365946535648923}
-  buttonContainer: {fileID: 0}
+  buttonContainer: {fileID: 2074596775257217343}
   buttonPrefab: {fileID: 0}
 --- !u!1 &7089255344195426858
 GameObject:
@@ -1274,13 +1421,14 @@ GameObject:
   - component: {fileID: 6431356586123931869}
   - component: {fileID: 2722969386519058517}
   - component: {fileID: 6577337941299394533}
+  - component: {fileID: 3159307961528271103}
   m_Layer: 5
   m_Name: Song_Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2305141857919995108
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1294,12 +1442,12 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1609479013432860621}
-  m_Father: {fileID: 150887497872729717}
+  m_Father: {fileID: 2074596775257217343}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -336, y: -5}
-  m_SizeDelta: {x: 510.3117, y: 111.5136}
+  m_AnchoredPosition: {x: 0, y: 156}
+  m_SizeDelta: {x: 1024, y: 88}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &929246164809469002
 CanvasRenderer:
@@ -1397,6 +1545,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SongPhraseButton
   button: {fileID: 2722969386519058517}
   phraseText: {fileID: 7288026109936360636}
+--- !u!114 &3159307961528271103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7089255344195426858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
+  m_IgnoreLayout: 0
+  m_MinWidth: -1
+  m_MinHeight: 88
+  m_PreferredWidth: -1
+  m_PreferredHeight: 88
+  m_FlexibleWidth: -1
+  m_FlexibleHeight: 0
+  m_LayoutPriority: 1
 --- !u!1 &8788117644560606910
 GameObject:
   m_ObjectHideFlags: 0
@@ -1429,10 +1597,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 3323677074872366943}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 450, y: 79.99997}
+  m_SizeDelta: {x: -60, y: -20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5573292400894821803
 CanvasRenderer:
@@ -1466,14 +1634,14 @@ MonoBehaviour:
     m_Font: {fileID: 12800000, guid: dd0b0ce38782d6f4a81b42d891f9bcdc, type: 3}
     m_FontSize: 37
     m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 3
-    m_MaxSize: 50
+    m_BestFit: 1
+    m_MinSize: 24
+    m_MaxSize: 37
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
+    m_HorizontalOverflow: 1
+    m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: "\uC544\uC544 \uB2E4\uC2DC \uC120 \uC774 \uB545\uC5D0 \uB2F9\uC2E0 \uB2EE\uC740
     \uD478\uB978 \uC18C\uB098\uBB34"
@@ -1490,6 +1658,7 @@ GameObject:
   - component: {fileID: 1769831010188915332}
   - component: {fileID: 7733819030165237656}
   - component: {fileID: 7788365946535648923}
+  - component: {fileID: 4715475053424348987}
   m_Layer: 5
   m_Name: Song_Button (5)
   m_TagString: Untagged
@@ -1510,12 +1679,12 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7005498807356793052}
-  m_Father: {fileID: 150887497872729717}
+  m_Father: {fileID: 2074596775257217343}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 238.38916, y: -345}
-  m_SizeDelta: {x: 510.3117, y: 111.5136}
+  m_AnchoredPosition: {x: 0, y: -364}
+  m_SizeDelta: {x: 1024, y: 88}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &406876448670284703
 CanvasRenderer:
@@ -1613,3 +1782,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SongPhraseButton
   button: {fileID: 7733819030165237656}
   phraseText: {fileID: 4813147460743077592}
+--- !u!114 &4715475053424348987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8918133081948835858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
+  m_IgnoreLayout: 0
+  m_MinWidth: -1
+  m_MinHeight: 88
+  m_PreferredWidth: -1
+  m_PreferredHeight: 88
+  m_FlexibleWidth: -1
+  m_FlexibleHeight: 0
+  m_LayoutPriority: 1

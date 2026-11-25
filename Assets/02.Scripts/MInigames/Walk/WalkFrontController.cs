@@ -22,6 +22,10 @@ public sealed class WalkFrontController : MonoBehaviour
     private bool isLeftStep;
     private float stepTimer;
 
+    // Derived from the same alternating-foot clock that raises OnFrontLeftStep.
+    public float SecondsUntilNextLeftStep => !isWalking ? 0f
+        : Mathf.Max(0f, (isLeftStep ? stepInterval * 2f : stepInterval) - stepTimer);
+
     private void Awake()
     {
         HideAllPoses();

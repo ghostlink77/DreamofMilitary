@@ -47,6 +47,8 @@ public sealed class WalkMiniGameManager : MonoBehaviour, IMinigame, ITimeLimitRe
     [SerializeField] private GameObject playerLeftFoot;
     [SerializeField] private GameObject playerRightFoot;
 
+    [SerializeField] private EasyTimingBar timingBar;
+
     private Action<MinigameJudgement> onCompleted;
 
     private Phase phase;
@@ -83,6 +85,7 @@ public sealed class WalkMiniGameManager : MonoBehaviour, IMinigame, ITimeLimitRe
         }
 
         onCompleted = completed;
+        timingBar?.SetDifficulty(context.DifficultyTier);
 
         phase = Phase.Countdown;
 
@@ -158,6 +161,27 @@ public sealed class WalkMiniGameManager : MonoBehaviour, IMinigame, ITimeLimitRe
         CheckMissedStep();
     }
 
+
+    private void LateUpdate()
+    {
+        if (timingBar == null) return;
+        if (phase == Phase.Idle || phase == Phase.Finished || frontController == null)
+        {
+            timingBar.Hide();
+            return;
+        }
+
+        float cycle = Mathf.Max(0.02f, frontController.stepInterval * 2f);
+        float progress = Mathf.Repeat(0.5f - frontController.SecondsUntilNextLeftStep / cycle, 1f);
+        float halfWindow = Mathf.Min(0.5f, acceptWindow / cycle);
+        bool playing = phase == Phase.Playing;
+        bool acceptsInput = playing && !hasPendingEarlyPlayerStep
+            && ((hasFrontLeftStep && !currentStepJudged && Time.time - lastFrontLeftTime <= acceptWindow)
+                || ((!hasFrontLeftStep || currentStepJudged) && frontController.SecondsUntilNextLeftStep <= acceptWindow));
+        timingBar.Show(progress, 0.5f - halfWindow,
+            0.5f + halfWindow, acceptsInput,
+            playing ? "표시 구간에서 왼발 · 클릭" : "왼발 박자를 익히세요");
+    }
 
     private void UpdateCountdown()
     {
@@ -328,23 +352,20 @@ public sealed class WalkMiniGameManager : MonoBehaviour, IMinigame, ITimeLimitRe
 
     private void OnPlayerLeftStep()
     {
-        /*
-         * ���� ������ ù �޹��� ������ �ʾҴٸ�
-         * �ʹ� ������ ���� ��.
-         *
-         * ù �޹� �������� �̸� �Է��� ������� �ʴ´�.
-         */
+        // The first left step uses the same early-input window as later steps.
         if (!hasFrontLeftStep)
         {
-            Complete(MinigameJudgement.Failure);
+            if (frontController == null || frontController.SecondsUntilNextLeftStep > acceptWindow)
+            {
+                Complete(MinigameJudgement.Failure);
+                return;
+            }
+
+            pendingEarlyPlayerStepTime = Time.time;
+            hasPendingEarlyPlayerStep = true;
             return;
         }
 
-
-        /*
-         * ���� ���� �޹��� ���� ������Ű�� �ʾҴٸ�
-         * ���� �޹߰� ���Ѵ�.
-         */
         if (!currentStepJudged)
         {
             float timingDifference =
@@ -547,6 +568,7 @@ public sealed class WalkMiniGameManager : MonoBehaviour, IMinigame, ITimeLimitRe
         }
 
         phase = Phase.Finished;
+        timingBar?.Hide();
 
         HideCountdownVisuals();
         HideJudgement();
@@ -568,6 +590,7 @@ public sealed class WalkMiniGameManager : MonoBehaviour, IMinigame, ITimeLimitRe
         }
 
         phase = Phase.Finished;
+        timingBar?.Hide();
 
         onCompleted = null;
 
@@ -589,6 +612,7 @@ public sealed class WalkMiniGameManager : MonoBehaviour, IMinigame, ITimeLimitRe
             judgement == MinigameJudgement.Failure;
 
         phase = Phase.Finished;
+        timingBar?.Hide();
 
         HideCountdownVisuals();
 
