@@ -1,3 +1,4 @@
+using System;
 using DreamOfMilitary.Audio;
 using DreamOfMilitary.Routine;
 using UnityEngine;
@@ -22,7 +23,7 @@ public sealed class TrainingHelpMenu : MonoBehaviour
     private bool previousCursorVisible;
     private GameObject previousSelection;
     private bool isOpen;
-    private bool openedFromSettings;
+    private Action returnToSettings;
     private Button treatmentPreviewButton;
     private Image helpBackdrop;
     private Color helpBackdropOriginalColor;
@@ -73,18 +74,19 @@ public sealed class TrainingHelpMenu : MonoBehaviour
     {
         var available = runner.IsRunning && runner.CurrentRunMode == RoutineRunMode.Training;
         helpButton.gameObject.SetActive(available);
-        if (!available) Close();
+        if (!runner.IsRunning) Close();
     }
     public void Open()
     {
-        Open(false);
+        TryOpen(null);
     }
 
-    private void Open(bool fromSettings)
+    private bool TryOpen(Action onClosed)
     {
-        if (isOpen || (!fromSettings && SettingsMenu.BlocksGameplayInput) || !runner.IsRunning ||
-            runner.CurrentRunMode != RoutineRunMode.Training || runner.CurrentDefinition == null) return;
-        if (!guideData.TryGet(runner.CurrentDefinition.Prefab, out var guide)) return;
+        if (isOpen || !runner.IsRunning || runner.CurrentDefinition == null) return false;
+        if (onClosed == null &&
+            (runner.CurrentRunMode != RoutineRunMode.Training || SettingsMenu.BlocksGameplayInput)) return false;
+        if (!guideData.TryGet(runner.CurrentDefinition.Prefab, out var guide)) return false;
         titleText.text = guide.Title;
         instructionsText.text = guide.Instructions;
         var tccc = UnityEngine.Object.FindFirstObjectByType<TCCC>();
@@ -98,14 +100,15 @@ public sealed class TrainingHelpMenu : MonoBehaviour
         previousCursorVisible = Cursor.visible;
         previousSelection = EventSystem.current?.currentSelectedGameObject;
         isOpen = true;
-        openedFromSettings = fromSettings;
+        returnToSettings = onClosed;
         openMenu = this;
         Time.timeScale = 0f;
         Cursor.visible = true;
         panel.SetActive(true);
-        if (fromSettings && parentCanvas != null) parentCanvas.sortingOrder = 101;
+        if (onClosed != null && parentCanvas != null) parentCanvas.sortingOrder = 101;
         closeButton.Select();
         GameAudioController.Instance?.PlayUiClick();
+        return true;
     }
     public void Close()
     {
@@ -113,12 +116,14 @@ public sealed class TrainingHelpMenu : MonoBehaviour
         isOpen = false;
         panel.SetActive(false);
         SetTreatmentPreview(false);
-        if (parentCanvas != null && openedFromSettings) parentCanvas.sortingOrder = originalCanvasOrder;
-        openedFromSettings = false;
+        var onClosed = returnToSettings;
+        returnToSettings = null;
+        if (parentCanvas != null && onClosed != null) parentCanvas.sortingOrder = originalCanvasOrder;
         openMenu = null;
         lastClosedFrame = Time.frameCount;
         Time.timeScale = previousTimeScale;
         Cursor.visible = previousCursorVisible;
+        onClosed?.Invoke();
         EventSystem.current?.SetSelectedGameObject(previousSelection);
     }
     public static bool ConsumeEscape()
@@ -129,7 +134,10 @@ public sealed class TrainingHelpMenu : MonoBehaviour
     }
     public static void CloseOpen() { if (openMenu != null) openMenu.Close(); }
 
-    public static void OpenFromSettings() { if (instance != null) instance.Open(true); }
+    public static bool OpenFromSettings(Action onClosed)
+    {
+        return instance != null && instance.TryOpen(onClosed);
+    }
 
     private void BuildTreatmentPreviewButton(Transform window)
     {

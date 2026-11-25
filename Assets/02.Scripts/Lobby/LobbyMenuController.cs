@@ -7,8 +7,7 @@ public sealed class LobbyMenuController : MonoBehaviour
 {
     [Header("Rank UI")]
     [SerializeField] private LobbyUIData lobbyUIData;
-    [SerializeField] private Image backgroundImage;
-    [SerializeField] private Image characterImage;
+    [SerializeField] private GameObject[] rankLayers;
     [SerializeField] private Image portraitImage;
     [SerializeField] private Text rankText;
     [SerializeField] private Text serviceMonthsText;
@@ -60,10 +59,19 @@ public sealed class LobbyMenuController : MonoBehaviour
     {
         var rankUI = lobbyUIData.GetRankUI(rank);
 
-        backgroundImage.sprite = rankUI.BackgroundSprite;
-        characterImage.sprite = rankUI.CharacterSprite;
+        SetRankLayer(rank);
         portraitImage.sprite = rankUI.PortraitSprite;
         rankText.text = rankUI.RankText;
+    }
+
+    private void SetRankLayer(MilitaryRank rank)
+    {
+        var selectedIndex = (int)rank;
+        for (var index = 0; index < rankLayers.Length; index++)
+        {
+            if (rankLayers[index] != null)
+                rankLayers[index].SetActive(index == selectedIndex);
+        }
     }
 
     private void OnStageButtonClicked()

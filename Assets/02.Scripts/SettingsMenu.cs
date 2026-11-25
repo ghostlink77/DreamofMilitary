@@ -16,11 +16,11 @@ public sealed class SettingsMenu : MonoBehaviour
     [SerializeField] private Button deleteSaveButton;
     [SerializeField] private Slider musicSlider;
     [SerializeField] private Slider effectsSlider;
-    [SerializeField] private RectTransform windowRect;
     [SerializeField] private GameObject trainingControls;
     [SerializeField] private Button retryTrainingButton;
     [SerializeField] private Button trainingSelectionButton;
     [SerializeField] private Button trainingHelpButton;
+    [SerializeField] private Button sessionHelpButton;
     [SerializeField] private Toggle trainingTimeLimitToggle;
     [SerializeField] private TMP_Text trainingTimeLimitLabel;
     [SerializeField] private Button abandonButton;
@@ -48,7 +48,8 @@ public sealed class SettingsMenu : MonoBehaviour
         deleteSaveButton.onClick.AddListener(DeleteSave);
         retryTrainingButton.onClick.AddListener(RetryTraining);
         trainingSelectionButton.onClick.AddListener(SelectTraining);
-        if (trainingHelpButton != null) trainingHelpButton.onClick.AddListener(OpenTrainingHelp);
+        trainingHelpButton.onClick.AddListener(OpenHelp);
+        sessionHelpButton.onClick.AddListener(OpenHelp);
         trainingTimeLimitToggle.onValueChanged.AddListener(SetTimeLimit);
         if (trainingTimeLimitLabel == null) trainingTimeLimitLabel = trainingTimeLimitToggle.GetComponentInChildren<TMP_Text>(true);
         musicSlider.onValueChanged.AddListener(UpdateMusicValue);
@@ -64,6 +65,7 @@ public sealed class SettingsMenu : MonoBehaviour
 
     private void Update()
     {
+        RefreshSettingsButtonVisibility();
         if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
         if (TrainingHelpMenu.ConsumeEscape()) return;
         if (confirmationRoot.activeSelf) CancelAbandon();
@@ -96,6 +98,8 @@ public sealed class SettingsMenu : MonoBehaviour
         RefreshDeveloperValues();
         panel.SetActive(true);
         GameAudioController.Instance?.BindVolumeSliders(musicSlider, effectsSlider);
+        UpdateMusicValue(musicSlider.value);
+        UpdateEffectsValue(effectsSlider.value);
         closeButton.Select();
     }
 
@@ -104,16 +108,31 @@ public sealed class SettingsMenu : MonoBehaviour
         var flow = RoutineFlowController.Instance;
         var running = flow != null && flow.IsSessionRunning;
         var training = running && flow.CurrentRunMode == RoutineRunMode.Training;
+        var session = running && !training;
         trainingControls.SetActive(training);
-        if (trainingHelpButton != null) trainingHelpButton.gameObject.SetActive(training);
-        abandonButton.gameObject.SetActive(running && !training);
-        windowRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 600f);
-        if (musicSlider != null) UpdateMusicValue(musicSlider.value);
-        if (effectsSlider != null) UpdateEffectsValue(effectsSlider.value);
-        if (training) trainingTimeLimitToggle.SetIsOnWithoutNotify(flow.TrainingTimeLimitEnabled);
-        UpdateTrainingTimeLimitLabel();
-        if (running && !training)
+        sessionHelpButton.gameObject.SetActive(session);
+        abandonButton.gameObject.SetActive(session);
+        if (training)
+        {
+            trainingTimeLimitToggle.SetIsOnWithoutNotify(flow.TrainingTimeLimitEnabled);
+            UpdateTrainingTimeLimitLabel();
+        }
+
+        if (session)
             abandonText.text = flow.CurrentRunMode == RoutineRunMode.Exam ? "심사 때려치기" : "일과 때려치기";
+        RefreshSettingsButtonVisibility();
+    }
+
+    private void RefreshSettingsButtonVisibility()
+    {
+        if (settingsButton == null) return;
+
+        var flow = RoutineFlowController.Instance;
+        var hideDuringSession = flow != null && flow.IsSessionRunning &&
+                                flow.CurrentRunMode != RoutineRunMode.Training;
+        var visible = !hideDuringSession;
+        if (settingsButton.gameObject.activeSelf != visible)
+            settingsButton.gameObject.SetActive(visible);
     }
 
     private void Close()
@@ -160,9 +179,18 @@ public sealed class SettingsMenu : MonoBehaviour
             : "제한시간 없음";
     }
 
-    private void OpenTrainingHelp()
+    private void OpenHelp()
     {
-        TrainingHelpMenu.OpenFromSettings();
+        var showDeveloperPanel = _developerPanel != null && _developerPanel.activeSelf;
+        if (!TrainingHelpMenu.OpenFromSettings(() =>
+        {
+            if (openMenu != this || !isActiveAndEnabled) return;
+            panel.SetActive(true);
+            if (showDeveloperPanel) _developerPanel.SetActive(true);
+        })) return;
+
+        panel.SetActive(false);
+        if (showDeveloperPanel) _developerPanel.SetActive(false);
     }
 
     private void UpdateMusicValue(float value)
@@ -301,6 +329,7 @@ public sealed class SettingsMenu : MonoBehaviour
     {
         if (openMenu == this)
         {
+            if (!panel.activeSelf) TrainingHelpMenu.CloseOpen();
             panel.SetActive(false);
             RestoreGameplay();
         }

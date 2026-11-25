@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using DreamOfMilitary.Audio;
 using DreamOfMilitary.Progression;
 using DreamOfMilitary.Routine;
@@ -100,9 +101,12 @@ public sealed class TrainingMenu : MonoBehaviour
         selectedDefinition = null;
         var prefabs = new HashSet<GameObject>();
         Button firstAvailable = null;
-        foreach (var definition in flow.TrainingDefinitions)
+        var orderedDefinitions = flow.TrainingDefinitions
+            .Where(definition => definition != null && definition.Prefab != null)
+            .OrderBy(GetFirstAppearanceStage);
+        foreach (var definition in orderedDefinitions)
         {
-            if (definition == null || definition.Prefab == null || !prefabs.Add(definition.Prefab)) continue;
+            if (!prefabs.Add(definition.Prefab)) continue;
             var presentation = GetPresentation(definition);
             var available = false;
             foreach (var variant in flow.TrainingDefinitions)
@@ -150,6 +154,16 @@ public sealed class TrainingMenu : MonoBehaviour
             lyricsButton.gameObject.SetActive(false);
         }
         closeButton.Select();
+    }
+
+    private static int GetFirstAppearanceStage(MinigameDef definition)
+    {
+        for (var stage = (int)RoutineStage.PromoteToPrivateFirstClass; stage <= (int)RoutineStage.Discharge; stage++)
+        {
+            if (definition.SupportsStage((RoutineStage)stage)) return stage;
+        }
+
+        return int.MaxValue;
     }
 
     private void Close()

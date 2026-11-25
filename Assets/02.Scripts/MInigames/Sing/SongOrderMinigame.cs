@@ -208,7 +208,7 @@ public sealed class SongOrderMinigame : MonoBehaviour, IMinigame
 
     private void ShowSong(string[] phrases, int phraseCount)
     {
-        var firstPhraseIndex = UnityEngine.Random.Range(0, phrases.Length - phraseCount + 1);
+        var firstPhraseIndex = 0;
         var phraseOrders = new List<int>();
         for (var index = 0; index < phraseCount; index++)
         {
