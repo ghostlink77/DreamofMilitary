@@ -102,7 +102,12 @@ namespace DreamOfMilitary.Audio
 
             _musicSource = CreateAudioSource("Background Music", true);
             _effectsSource = CreateAudioSource("Sound Effects", false);
-            _musicVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(MusicVolumePreferenceKey, 1f));
+            LoadVolumePreferences();
+        }
+
+        public void LoadVolumePreferences()
+        {
+            _musicVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(MusicVolumePreferenceKey, 0.5f));
             _effectsVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(EffectsVolumePreferenceKey, 1f));
             ApplyVolumes();
         }

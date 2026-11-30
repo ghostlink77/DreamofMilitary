@@ -1,3 +1,4 @@
+using DreamOfMilitary.Localization;
 using System;
 using System.Collections;
 using TMPro;
@@ -105,11 +106,11 @@ namespace DreamOfMilitary.Routine
             StopReveal();
             _onContinue = onContinue;
 
-            resultTitleText.text = $"복무 {data.ServiceMonths}개월 차";
-            successCountText.text = $"성공 : {data.SuccessCount}";
-            failureCountText.text = $"실패 : {data.FailureCount}";
-            perfectBonusText.text = $"일과 퍼펙트 보너스 : {data.PerfectBonusPoints}";
-            basePointsText.text = $"총 획득 상점 : {data.EarnedPoints}";
+            GameTextLocalization.Format(resultTitleText, "복무 {0}개월 차", data.ServiceMonths);
+            GameTextLocalization.Format(successCountText, "성공 : {0}", data.SuccessCount);
+            GameTextLocalization.Format(failureCountText, "실패 : {0}", data.FailureCount);
+            GameTextLocalization.Format(perfectBonusText, "일과 퍼펙트 보너스 : {0}", data.PerfectBonusPoints);
+            GameTextLocalization.Format(basePointsText, "총 획득 상점 : {0}", data.EarnedPoints);
 
             var requiredPoints = Mathf.Max(1, data.RequiredPoints);
 
@@ -202,7 +203,7 @@ namespace DreamOfMilitary.Routine
         private void UpdatePromotionProgress(int displayedPoints, int requiredPoints)
         {
             promotionProgressSlider.value = Mathf.Clamp(displayedPoints, 0, requiredPoints);
-            promotionProgressText.text = $"{displayedPoints} / {requiredPoints}";
+            GameTextLocalization.Set(promotionProgressText, $"{displayedPoints} / {requiredPoints}");
         }
 
         private void OnContinueClicked()

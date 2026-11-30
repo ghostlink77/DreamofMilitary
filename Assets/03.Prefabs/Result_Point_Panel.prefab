@@ -90,6 +90,7 @@ GameObject:
   - component: {fileID: 689041118370948303}
   - component: {fileID: 5400389669503035361}
   - component: {fileID: 5560478502692374986}
+  - component: {fileID: 3998321632109248605}
   m_Layer: 5
   m_Name: Result_Point_Win_T
   m_TagString: Untagged
@@ -216,6 +217,30 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &3998321632109248605
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1326324850517231211}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5829d590eb8b8b40aedcc95788441a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DreamOfMilitary.Localization.LocalizedGameText
+  korean: "\uC131\uACF5: 3"
+  captured: 1
+  koreanTMPFont: {fileID: 11400000, guid: 7507eccbc0e6da242aab8d723a8ec626, type: 2}
+  koreanMaterial: {fileID: -1892938659964117275, guid: 7507eccbc0e6da242aab8d723a8ec626, type: 2}
+  koreanTMPStyle: 0
+  koreanWeight: 400
+  koreanLegacyFont: {fileID: 0}
+  koreanLegacyStyle: 0
+  koreanSize: 60
+  koreanMin: 18
+  koreanMax: 72
+  koreanAutoSize: 0
 --- !u!1 &1498068772206124299
 GameObject:
   m_ObjectHideFlags: 0
@@ -227,6 +252,7 @@ GameObject:
   - component: {fileID: 7174195243720719282}
   - component: {fileID: 1073688031323082369}
   - component: {fileID: 8606365825124129258}
+  - component: {fileID: 5719092575639175034}
   m_Layer: 5
   m_Name: Result_Point_Bonus_T (1)
   m_TagString: Untagged
@@ -353,6 +379,30 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5719092575639175034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1498068772206124299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5829d590eb8b8b40aedcc95788441a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DreamOfMilitary.Localization.LocalizedGameText
+  korean: "\uD37C\uD399\uD2B8 \uBCF4\uB108\uC2A4 : 5"
+  captured: 1
+  koreanTMPFont: {fileID: 11400000, guid: 7507eccbc0e6da242aab8d723a8ec626, type: 2}
+  koreanMaterial: {fileID: -1892938659964117275, guid: 7507eccbc0e6da242aab8d723a8ec626, type: 2}
+  koreanTMPStyle: 0
+  koreanWeight: 400
+  koreanLegacyFont: {fileID: 0}
+  koreanLegacyStyle: 0
+  koreanSize: 60
+  koreanMin: 18
+  koreanMax: 72
+  koreanAutoSize: 0
 --- !u!1 &3442219967130113645
 GameObject:
   m_ObjectHideFlags: 0
@@ -364,6 +414,7 @@ GameObject:
   - component: {fileID: 273536529478590236}
   - component: {fileID: 4517026261360178613}
   - component: {fileID: 616352000001901586}
+  - component: {fileID: 5802304695754783749}
   m_Layer: 5
   m_Name: Result_Point_Bonus_T (2)
   m_TagString: Untagged
@@ -490,6 +541,30 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5802304695754783749
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3442219967130113645}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5829d590eb8b8b40aedcc95788441a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DreamOfMilitary.Localization.LocalizedGameText
+  korean: "\uD68D\uB4DD \uC0C1\uC810: 5"
+  captured: 1
+  koreanTMPFont: {fileID: 11400000, guid: 7507eccbc0e6da242aab8d723a8ec626, type: 2}
+  koreanMaterial: {fileID: -1892938659964117275, guid: 7507eccbc0e6da242aab8d723a8ec626, type: 2}
+  koreanTMPStyle: 0
+  koreanWeight: 400
+  koreanLegacyFont: {fileID: 0}
+  koreanLegacyStyle: 0
+  koreanSize: 60
+  koreanMin: 18
+  koreanMax: 72
+  koreanAutoSize: 0
 --- !u!1 &5837058176510966558
 GameObject:
   m_ObjectHideFlags: 0

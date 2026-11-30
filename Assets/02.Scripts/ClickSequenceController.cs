@@ -44,6 +44,8 @@ public sealed class ClickSequenceController : MonoBehaviour, IPointerClickHandle
     [Tooltip("Optional persistent key for this sequence. Leave empty to use the scene and GameObject names.")]
     [SerializeField] private string viewingStateKey;
 
+    [SerializeField] private bool playOnFirstEntry;
+
     private int nextCutIndex;
     private bool isRunning;
     private bool isInputLocked;
@@ -74,7 +76,20 @@ public sealed class ClickSequenceController : MonoBehaviour, IPointerClickHandle
             SetAlpha(openingGraphic, 0f);
         }
 
-        isRunning = startButton == null && sequencePanel == null;
+        isRunning = !playOnFirstEntry && startButton == null && sequencePanel == null;
+    }
+
+    private void Start()
+    {
+        if (!playOnFirstEntry) return;
+        if (HasBeenViewed())
+        {
+            isComplete = true;
+            if (sequencePanel != null) sequencePanel.SetActive(false);
+            return;
+        }
+        StartSequence();
+        if (openingGraphic == null) Advance();
     }
 
     private void OnDestroy()

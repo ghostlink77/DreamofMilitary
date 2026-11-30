@@ -1,3 +1,4 @@
+using DreamOfMilitary.Localization;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -39,7 +40,7 @@ public sealed class FindShellAnswerButton : MonoBehaviour
 
         if (answerText != null)
         {
-            answerText.text = $"{value}°³";
+            GameTextLocalization.Format(answerText, "{0}°³", value);
         }
     }
 }

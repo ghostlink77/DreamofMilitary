@@ -39,8 +39,15 @@ namespace DreamOfMilitary.Routine
         private bool _hasOutcome;
         private bool _earlyStopRequested;
         private int _runToken;
+        private IReadOnlyList<MinigameDef> _sequence;
+        private List<RoutineEntry> _entries;
+        private float _elapsedSeconds;
+        private bool _trainingTimeLimitEnabled = true;
 
+        public MinigameDef CurrentDefinition { get; private set; }
         public bool IsRunning => _isRunning;
+        public bool HasTimeLimit => CurrentRunMode != RoutineRunMode.Training || _trainingTimeLimitEnabled;
+        public event Action<bool> TimeLimitChanged;
         public RoutineRunState State { get; private set; } = RoutineRunState.Idle;
         public RoutineRunMode CurrentRunMode { get; private set; }
 
@@ -51,7 +58,7 @@ namespace DreamOfMilitary.Routine
         public event Action<MinigameJudgement, int, int> ProgressShown;
         public event Action<RoutineReport> RoutineCompleted;
 
-        public void StartRoutine(IReadOnlyList<MinigameDef> sequence, int sessionSeed, RoutineRunMode runMode = RoutineRunMode.Routine, float? nextMinigameCountdownSeconds = null)
+        public void StartRoutine(IReadOnlyList<MinigameDef> sequence, int sessionSeed, RoutineRunMode runMode = RoutineRunMode.Routine, float? nextMinigameCountdownSeconds = null, bool trainingTimeLimitEnabled = true)
         {
             if (_isRunning)
             {
@@ -87,12 +94,48 @@ namespace DreamOfMilitary.Routine
                 copiedSequence.Add(definition);
             }
 
+            _sequence = copiedSequence;
+            _entries = new List<RoutineEntry>(copiedSequence.Count);
+            _elapsedSeconds = 0f;
+            _trainingTimeLimitEnabled = trainingTimeLimitEnabled;
             _runToken++;
             _isRunning = true;
             CurrentRunMode = runMode;
             _earlyStopRequested = false;
             _nextMinigameCountdownSeconds = Mathf.Max(0f, nextMinigameCountdownSeconds ?? _config.NextMinigameCountdownSeconds);
             _routineCoroutine = StartCoroutine(RunRoutine(copiedSequence, sessionSeed, _runToken, runMode));
+        }
+
+        public void SetTrainingTimeLimit(bool enabled)
+        {
+            if (CurrentRunMode != RoutineRunMode.Training) return;
+            _trainingTimeLimitEnabled = enabled;
+            TimeLimitChanged?.Invoke(HasTimeLimit);
+        }
+
+        public void CompleteEarly()
+        {
+            if (!_isRunning) return;
+            _runToken++;
+            _acceptingCompletion = false;
+            if (_routineCoroutine != null)
+            {
+                StopCoroutine(_routineCoroutine);
+                _routineCoroutine = null;
+            }
+            AbortActiveMinigame();
+            DestroyActiveInstance();
+
+            // Every unfinished slot is a failure. Completed scores remain intact.
+            for (var index = _entries.Count; index < _sequence.Count; index++)
+            {
+                _entries.Add(new RoutineEntry(GetMinigameId(_sequence[index], index),
+                    MinigameJudgement.Failure, 0, _elapsedSeconds));
+                _elapsedSeconds = 0f;
+            }
+            _isRunning = false;
+            SetState(RoutineRunState.Completed);
+            RoutineCompleted?.Invoke(new RoutineReport(_entries, 0));
         }
 
         /// <summary>
@@ -135,7 +178,7 @@ namespace DreamOfMilitary.Routine
 
         private IEnumerator RunRoutine(IReadOnlyList<MinigameDef> sequence, int sessionSeed, int runToken, RoutineRunMode runMode)
         {
-            var entries = new List<RoutineEntry>(sequence.Count);
+            var entries = _entries;
 
             for (var index = 0; index < sequence.Count; index++)
             {
@@ -145,6 +188,8 @@ namespace DreamOfMilitary.Routine
                 }
 
                 var definition = sequence[index];
+                CurrentDefinition = definition;
+                _elapsedSeconds = 0f;
 
                 if (!TryPrepareMinigame(definition, index))
                 {
@@ -246,9 +291,9 @@ namespace DreamOfMilitary.Routine
                 yield break;
             }
 
-            var elapsedSeconds = 0f;
+            _elapsedSeconds = 0f;
 
-            while (!_hasOutcome && elapsedSeconds < definition.TimeLimitSeconds)
+            while (!_hasOutcome && (!HasTimeLimit || _elapsedSeconds < definition.TimeLimitSeconds))
             {
                 yield return null;
 
@@ -262,8 +307,11 @@ namespace DreamOfMilitary.Routine
                     break;
                 }
 
-                elapsedSeconds = Mathf.Min(elapsedSeconds + Time.deltaTime, definition.TimeLimitSeconds);
-                TimeNormalizedChanged?.Invoke(1f - Mathf.Clamp01(elapsedSeconds / definition.TimeLimitSeconds));
+                if (HasTimeLimit)
+                {
+                    _elapsedSeconds = Mathf.Min(_elapsedSeconds + Time.deltaTime, definition.TimeLimitSeconds);
+                    TimeNormalizedChanged?.Invoke(1f - Mathf.Clamp01(_elapsedSeconds / definition.TimeLimitSeconds));
+                }
             }
 
             _acceptingCompletion = false;
@@ -294,7 +342,7 @@ namespace DreamOfMilitary.Routine
             }
 
             var score = runMode == RoutineRunMode.Routine && judgement == MinigameJudgement.Success ? 1 : 0;
-            entries.Add(new RoutineEntry(minigameId, judgement, score, elapsedSeconds));
+            entries.Add(new RoutineEntry(minigameId, judgement, score, _elapsedSeconds));
 
             SetState(RoutineRunState.ShowingFeedback);
             FeedbackShown?.Invoke(judgement, score);

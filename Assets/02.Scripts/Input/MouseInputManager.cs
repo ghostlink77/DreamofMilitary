@@ -1,4 +1,4 @@
-﻿// ========================
+// ========================
 // 마우스 입력 매니저
 // ========================
 
@@ -73,15 +73,21 @@ public class MouseInputManager : MonoBehaviour
 
     private void OnEnable()
     {
-        inputActions.Gameplay.Enable();
+        inputActions?.Gameplay.Enable();
     }
 
 
     private void OnDisable()
     {
-        inputActions.Gameplay.Disable();
+        inputActions?.Gameplay.Disable();
     }
 
+
+    private void OnDestroy()
+    {
+        inputActions?.Dispose();
+        if (Instance == this) Instance = null;
+    }
 
     // ========================
     // 마우스 입력
@@ -90,40 +96,40 @@ public class MouseInputManager : MonoBehaviour
     /// 마우스 왼쪽 버튼을 누른 순간
     public bool IsClickDown()
     {
-        return inputActions.Gameplay.Click.WasPressedThisFrame();
+        return !SettingsMenu.BlocksGameplayInput && inputActions.Gameplay.Click.WasPressedThisFrame();
     }
 
 
     /// 마우스 왼쪽 버튼을 누르고 있는 동안
     public bool IsClickHeld()
     {
-        return inputActions.Gameplay.Click.IsPressed();
+        return !SettingsMenu.BlocksGameplayInput && inputActions.Gameplay.Click.IsPressed();
     }
 
 
     /// 마우스 왼쪽 버튼을 뗀 순간
     public bool IsClickUp()
     {
-        return inputActions.Gameplay.Click.WasReleasedThisFrame();
+        return !SettingsMenu.BlocksGameplayInput && inputActions.Gameplay.Click.WasReleasedThisFrame();
     }
 
     /// 마우스 오른쪽 버튼을 누른 순간
     public bool IsRightClickDown()
     {
-        return inputActions.Gameplay.ClickRight.WasPressedThisFrame();
+        return !SettingsMenu.BlocksGameplayInput && inputActions.Gameplay.ClickRight.WasPressedThisFrame();
     }
 
     /// 마우스 오른쪽 버튼을 누르고 있는 동안
     public bool IsRightClickHeld()
     {
-        return inputActions.Gameplay.ClickRight.IsPressed();
+        return !SettingsMenu.BlocksGameplayInput && inputActions.Gameplay.ClickRight.IsPressed();
     
     }
 
     /// 마우스 오른쪽 버튼을 뗀 순간
     public bool IsRightClickUp()
     {
-        return inputActions.Gameplay.ClickRight.WasReleasedThisFrame();
+        return !SettingsMenu.BlocksGameplayInput && inputActions.Gameplay.ClickRight.WasReleasedThisFrame();
     }
 
     // ========================

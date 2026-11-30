@@ -37,6 +37,8 @@ public class DangZik : MonoBehaviour, IMinigame
     [Tooltip("적발 이미지를 보여준 뒤 실패 판정을 전달하기까지의 시간")]
     [SerializeField, Min(0f)] private float caughtDelay = 1f;
 
+    [SerializeField] private EasyTimingBar timingBar;
+
     private Action<MinigameJudgement> _onCompleted;
     private System.Random _random;
     private bool _isPlaying;
@@ -45,6 +47,7 @@ public class DangZik : MonoBehaviour, IMinigame
     private float _fatigue;
     private float _forcedSleepRemaining;
     private float _nextAppearanceAt;
+    private float _appearanceScheduledAt;
     private float _approachStartedAt;
     private float _watchAt;
     private float _caughtAt = -1f;
@@ -52,6 +55,7 @@ public class DangZik : MonoBehaviour, IMinigame
     public void Begin(MinigameContext context, Action<MinigameJudgement> onCompleted)
     {
         _onCompleted = onCompleted;
+        timingBar?.SetDifficulty(context.DifficultyTier);
         _random = new System.Random(context.RandomSeed);
         _isPlaying = true;
         _fatigue = 0f;
@@ -70,7 +74,7 @@ public class DangZik : MonoBehaviour, IMinigame
 
     private void Update()
     {
-        if (!_isPlaying)
+        if (!_isPlaying || SettingsMenu.BlocksGameplayInput)
         {
             return;
         }
@@ -87,6 +91,30 @@ public class DangZik : MonoBehaviour, IMinigame
         if (_caughtAt >= 0f)
         {
             UpdateCaughtState();
+        }
+    }
+
+    private void LateUpdate()
+    {
+        if (timingBar == null) return;
+        if (!_isPlaying || _caughtAt >= 0f)
+        {
+            timingBar.Hide();
+            return;
+        }
+
+        if (_isCommanderApproaching)
+        {
+            float duration = Mathf.Max(0.0001f, _watchAt - _approachStartedAt);
+            float progress = Mathf.Clamp01((Time.time - _approachStartedAt) / duration);
+            timingBar.Show(progress, failureCheckStartNormalized, 1f,
+                progress >= failureCheckStartNormalized, "표시 구간에는 깨어 있기 · 클릭 유지");
+        }
+        else
+        {
+            float duration = Mathf.Max(0.0001f, _nextAppearanceAt - _appearanceScheduledAt);
+            float progress = Mathf.Clamp01((Time.time - _appearanceScheduledAt) / duration);
+            timingBar.Show(progress, 1f, 1f, false, "간부 접근까지 · 손을 놓고 휴식");
         }
     }
 
@@ -181,7 +209,8 @@ public class DangZik : MonoBehaviour, IMinigame
     private void ScheduleCommanderAppearance()
     {
         HideCommander();
-        _nextAppearanceAt = Time.time + RandomRange(nextAppearanceTime);
+        _appearanceScheduledAt = Time.time;
+        _nextAppearanceAt = _appearanceScheduledAt + RandomRange(nextAppearanceTime);
         _watchAt = float.PositiveInfinity;
     }
 
@@ -239,6 +268,7 @@ public class DangZik : MonoBehaviour, IMinigame
         }
 
         _caughtAt = Time.time + caughtDelay;
+        timingBar?.Hide();
         GameAudioController.Instance?.PlaySurprise();
         SetActive(sleepState, false);
         SetActive(awakeState, false);
@@ -298,6 +328,7 @@ public class DangZik : MonoBehaviour, IMinigame
         }
 
         _isPlaying = false;
+        timingBar?.Hide();
         var callback = _onCompleted;
         _onCompleted = null;
         callback?.Invoke(judgement);
@@ -306,6 +337,7 @@ public class DangZik : MonoBehaviour, IMinigame
     public void Abort()
     {
         _isPlaying = false;
+        timingBar?.Hide();
         _onCompleted = null;
         _caughtAt = -1f;
         _forcedSleepRemaining = 0f;

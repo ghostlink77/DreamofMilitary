@@ -1,6 +1,7 @@
 using DreamOfMilitary.Routine;
 using DreamOfMilitary.Audio;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem; // New Input System
@@ -37,6 +38,8 @@ public class TCCC : MonoBehaviour, IMinigame
 
     private Action<MinigameJudgement> _onCompleted;
 
+    public IReadOnlyList<GameObject> TreatmentPreviewTargets => bleedingAreas;
+
     public void Begin(MinigameContext context, Action<MinigameJudgement> onCompleted)
     {
         _onCompleted = onCompleted;
@@ -66,7 +69,7 @@ public class TCCC : MonoBehaviour, IMinigame
 
     private void Update()
     {
-        if (!_isPlaying) return;
+        if (!_isPlaying || SettingsMenu.BlocksGameplayInput) return;
         if (Mouse.current == null) return;
 
         // 1. New Input System 기반 마우스 감지

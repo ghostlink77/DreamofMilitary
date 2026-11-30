@@ -1,3 +1,4 @@
+using DreamOfMilitary.Localization;
 using DG.Tweening;
 using DreamOfMilitary.Routine;
 using TMPro;
@@ -38,6 +39,7 @@ public class RoutineHUDView : MonoBehaviour
         routineRunner.StateChanged += OnStateChanged;
         routineRunner.CommandShown += OnCommandShown;
         routineRunner.TimeNormalizedChanged += OnTimeNormalizedChanged;
+        routineRunner.TimeLimitChanged += OnTimeLimitChanged;
         OnStateChanged(routineRunner.State);
     }
 
@@ -46,12 +48,13 @@ public class RoutineHUDView : MonoBehaviour
         routineRunner.StateChanged -= OnStateChanged;
         routineRunner.CommandShown -= OnCommandShown;
         routineRunner.TimeNormalizedChanged -= OnTimeNormalizedChanged;
+        routineRunner.TimeLimitChanged -= OnTimeLimitChanged;
         StopCommandAnimation();
     }
 
     private void OnCommandShown(string command, int current, int total)
     {
-        commandText.text = command;
+        GameTextLocalization.Set(commandText, command);
         PlayCommandAnimation();
     }
 
@@ -104,6 +107,11 @@ public class RoutineHUDView : MonoBehaviour
         timeSlider.value = Mathf.Clamp01(normalizedTime);
     }
 
+    private void OnTimeLimitChanged(bool enabled)
+    {
+        OnStateChanged(routineRunner.State);
+    }
+
     private void OnStateChanged(RoutineRunState state)
     {
         var commandVisible = state == RoutineRunState.ShowingCommand || state == RoutineRunState.Playing;
@@ -115,6 +123,6 @@ public class RoutineHUDView : MonoBehaviour
         }
 
         commandText.gameObject.SetActive(commandVisible);
-        timeSlider.gameObject.SetActive(timeSliderVisible);
+        timeSlider.gameObject.SetActive(timeSliderVisible && routineRunner.HasTimeLimit);
     }
 }

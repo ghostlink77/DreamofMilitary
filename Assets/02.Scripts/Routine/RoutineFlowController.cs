@@ -1,3 +1,4 @@
+using DreamOfMilitary.Localization;
 using System;
 using System.Collections.Generic;
 using DreamOfMilitary.Progression;
@@ -22,6 +23,8 @@ namespace DreamOfMilitary.Routine
         private RoutineRunner _activeRunner;
         private RoutineResultView _activeResultView;
         private RoutineExamResultView _activeExamResultView;
+        private TrainingResultView _trainingResultView;
+        private bool _trainingSelectionRequested;
         private RoutineRunMode _runMode;
         private string _lobbySceneName;
         private string _minigameSceneName;
@@ -30,6 +33,13 @@ namespace DreamOfMilitary.Routine
         private int _examSuccessCount;
         private int _examFailureCount;
         private bool _isTransitioning;
+        private bool _sessionAbandoned;
+        private bool _trainingTimeLimitEnabled;
+
+        public RoutineRunMode CurrentRunMode => _runMode;
+        public bool IsSessionRunning => _activeRunner != null && _activeRunner.IsRunning;
+        public bool TrainingTimeLimitEnabled => _trainingTimeLimitEnabled;
+        public IReadOnlyList<MinigameDef> TrainingDefinitions => minigameCatalog.Definitions;
 
         private void Awake()
         {
@@ -58,6 +68,7 @@ namespace DreamOfMilitary.Routine
             }
 
             _routineSelector = new RoutineSelector(minigameCatalog);
+            _trainingTimeLimitEnabled = PlayerPrefs.GetInt("Training.TimeLimitEnabled", 1) != 0;
         }
 
         private void OnEnable()
@@ -92,6 +103,7 @@ namespace DreamOfMilitary.Routine
             _sessionSeed = Environment.TickCount;
             _selectedRoutine = _routineSelector.SelectRoutine(stage, routineConfig.MinigameCount, _sessionSeed);
             _runMode = RoutineRunMode.Routine;
+            _sessionAbandoned = false;
             _examRequiredSuccessCount = 0;
 
             BeginTransition(minigameSceneName);
@@ -117,11 +129,97 @@ namespace DreamOfMilitary.Routine
             _sessionSeed = Environment.TickCount;
             _selectedRoutine = _routineSelector.SelectRoutine(stage, examMinigameCount, _sessionSeed);
             _runMode = RoutineRunMode.Exam;
+            _sessionAbandoned = false;
             _examRequiredSuccessCount = progressionConfig.GetExamRequiredSuccessCount(snapshot.Rank);
             _examSuccessCount = 0;
             _examFailureCount = 0;
 
             BeginTransition(minigameSceneName);
+        }
+
+        public IReadOnlyList<MinigameDef> GetUnlockedTrainingGames(MilitaryRank rank)
+        {
+            var stage = progressionConfig.GetRoutineStage(rank);
+            var unlocked = new List<MinigameDef>();
+            foreach (var definition in minigameCatalog.Definitions)
+            {
+                if (definition == null || definition.Prefab == null) continue;
+                for (var index = 0; index <= (int)stage; index++)
+                {
+                    if (!definition.SupportsStage((RoutineStage)index)) continue;
+                    unlocked.Add(definition);
+                    break;
+                }
+            }
+            return unlocked;
+        }
+
+        public void BeginTraining(MinigameDef definition, string minigameSceneName)
+        {
+            if (_isTransitioning || _activeRunner != null) return;
+            var snapshot = ValidateAndCaptureSnapshot(minigameSceneName);
+            if (!Application.CanStreamedLevelBeLoaded(minigameSceneName))
+                throw new InvalidOperationException("훈련을 실행할 씬이 빌드 목록에 없습니다.");
+
+            var unlocked = GetUnlockedTrainingGames(snapshot.Rank);
+            var available = false;
+            foreach (var candidate in unlocked)
+                if (candidate == definition) available = true;
+            if (!available)
+                throw new InvalidOperationException("해금된 미니게임과 난이도만 훈련할 수 있습니다.");
+
+            _sessionSeed = Environment.TickCount;
+            _selectedRoutine = new[] { definition };
+            _runMode = RoutineRunMode.Training;
+            _sessionAbandoned = false;
+            BeginTransition(minigameSceneName);
+        }
+
+        public bool ConsumeTrainingSelectionRequest()
+        {
+            var requested = _trainingSelectionRequested;
+            _trainingSelectionRequested = false;
+            return requested;
+        }
+
+        public void SetTrainingTimeLimit(bool enabled)
+        {
+            _trainingTimeLimitEnabled = enabled;
+            PlayerPrefs.SetInt("Training.TimeLimitEnabled", enabled ? 1 : 0);
+            PlayerPrefs.Save();
+            if (_activeRunner != null && _runMode == RoutineRunMode.Training)
+                _activeRunner.SetTrainingTimeLimit(enabled);
+        }
+
+        public void AbandonSession()
+        {
+            if (!IsSessionRunning || _runMode == RoutineRunMode.Training) return;
+            _sessionAbandoned = true;
+            _activeRunner.CompleteEarly();
+        }
+
+        public void RetryTraining()
+        {
+            if (_runMode != RoutineRunMode.Training || string.IsNullOrEmpty(_minigameSceneName)) return;
+            CancelActiveTraining();
+            _sessionSeed = Environment.TickCount;
+            _isTransitioning = true;
+            SceneManager.LoadScene(_minigameSceneName);
+        }
+
+        public void ReturnToTrainingSelection()
+        {
+            if (_runMode != RoutineRunMode.Training) return;
+            CancelActiveTraining();
+            _trainingSelectionRequested = true;
+            ReturnToLobby();
+        }
+
+        private void CancelActiveTraining()
+        {
+            var runner = _activeRunner;
+            UnsubscribeActiveRunner();
+            runner?.CancelRoutine();
         }
 
         public bool IsDischargeExam()
@@ -138,7 +236,7 @@ namespace DreamOfMilitary.Routine
             pointSlider.maxValue = requiredPoints;
             pointSlider.value = state.TotalPoints;
             pointSlider.interactable = false;
-            pointText.text = $"{state.TotalPoints} / {requiredPoints}";
+            GameTextLocalization.Set(pointText, $"{state.TotalPoints} / {requiredPoints}");
             return state.TotalPoints >= requiredPoints;
         }
 
@@ -195,6 +293,16 @@ namespace DreamOfMilitary.Routine
                     return;
                 }
             }
+            else if (_runMode == RoutineRunMode.Training)
+            {
+                _trainingResultView = FindFirstObjectByType<TrainingResultView>(FindObjectsInactive.Include);
+                if (_trainingResultView == null)
+                {
+                    Debug.LogError("훈련 결과 화면이 연결되지 않았습니다.");
+                    ReturnToLobby();
+                    return;
+                }
+            }
             else
             {
                 _activeResultView = null;
@@ -216,7 +324,7 @@ namespace DreamOfMilitary.Routine
             }
 
             var countdownSeconds = routineConfig.GetNextMinigameCountdownSeconds(GameState.Instance.CurrentRank);
-            _activeRunner.StartRoutine(_selectedRoutine, _sessionSeed, _runMode, countdownSeconds);
+            _activeRunner.StartRoutine(_selectedRoutine, _sessionSeed, _runMode, countdownSeconds, _trainingTimeLimitEnabled);
         }
 
         private void OnExamFeedbackShown(MinigameJudgement judgement, int score)
@@ -257,7 +365,11 @@ namespace DreamOfMilitary.Routine
 
             UnsubscribeActiveRunner();
 
-            if (runMode == RoutineRunMode.Exam)
+            if (runMode == RoutineRunMode.Training)
+            {
+                _trainingResultView.Show(report.IsAllSuccessful, RetryTraining, ReturnToTrainingSelection);
+            }
+            else if (runMode == RoutineRunMode.Exam)
             {
                 CompleteExam(report, examRequiredSuccessCount);
             }
@@ -304,7 +416,7 @@ namespace DreamOfMilitary.Routine
         private void CompleteExam(RoutineReport report, int requiredSuccessCount)
         {
             var beforeSettlement = GameState.Instance.CaptureSnapshot();
-            var passed = report.SuccessCount >= requiredSuccessCount;
+            var passed = !_sessionAbandoned && report.SuccessCount >= requiredSuccessCount;
             var isDischargeExam = progressionConfig.IsDischargeExam(beforeSettlement);
 
             GameState.Instance.ApplyExamSettlement(report);
@@ -382,6 +494,8 @@ namespace DreamOfMilitary.Routine
         {
             UnsubscribeActiveRunner();
 
+            _trainingResultView = null;
+            _sessionAbandoned = false;
             _selectedRoutine = null;
             _activeResultView = null;
             _activeExamResultView = null;

@@ -1,3 +1,4 @@
+using DreamOfMilitary.Localization;
 // ========================
 // 팔굽혀펴기
 // ========================
@@ -93,7 +94,7 @@ public class PushUp : MonoBehaviour, IMinigame
         _isPushingDown = true;
         UpdateUI(_isPushingDown);
 
-        while (_isPlaying && !MouseInputManager.Instance.IsClickUp())
+        while (_isPlaying && (SettingsMenu.BlocksGameplayInput || MouseInputManager.Instance.IsClickHeld()))
         {
             yield return null;
         }
@@ -133,7 +134,7 @@ public class PushUp : MonoBehaviour, IMinigame
         downSprite.SetActive(isPushingDown);
 
         pushUpCountSlider.value = _pushUpCount;
-        countText.text = $"{_pushUpCount}/{_successCount}";
+        GameTextLocalization.Set(countText, $"{_pushUpCount}/{_successCount}");
     }
 
     private void OnDisable()

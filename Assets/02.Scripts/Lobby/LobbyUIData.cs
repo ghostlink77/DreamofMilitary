@@ -9,14 +9,10 @@ public sealed class LobbyUIData : ScriptableObject
     public sealed class RankUI
     {
         [SerializeField] private MilitaryRank rank;
-        [SerializeField] private Sprite backgroundSprite;
-        [SerializeField] private Sprite characterSprite;
         [SerializeField] private Sprite portraitSprite;
         [SerializeField] private string rankText;
 
         public MilitaryRank Rank => rank;
-        public Sprite BackgroundSprite => backgroundSprite;
-        public Sprite CharacterSprite => characterSprite;
         public Sprite PortraitSprite => portraitSprite;
         public string RankText => rankText;
     }

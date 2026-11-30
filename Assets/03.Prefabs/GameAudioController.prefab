@@ -64,6 +64,14 @@ MonoBehaviour:
   breathEffect: {fileID: 8300000, guid: 8b23b175a78d6b5458322e3a6c9905d0, type: 3}
   sleepEffect: {fileID: 8300000, guid: 0e5020d2cccb83a4cbc39241b0a8c4f0, type: 3}
   surpriseEffect: {fileID: 8300000, guid: 57fd38b20a876d940aa6e6604a4eaf64, type: 3}
+  buttonEffect: {fileID: 8300000, guid: 408bbe1e626d19e4bbc0a02d2a8d2c40, type: 3}
+  driverEffect: {fileID: 0}
+  frontLeftEffect: {fileID: 0}
+  frontRightEffect: {fileID: 0}
+  playerLeftEffect: {fileID: 0}
+  playerRightEffect: {fileID: 0}
+  successEffect: {fileID: 0}
+  clickEffect: {fileID: 0}
   textRevealEffect: {fileID: 8300000, guid: 81652031b64c342cc8dbc59c138d77c5, type: 3}
   continueEffect: {fileID: 8300000, guid: a652877b012108e41871f867ada9f176, type: 3}
   titleSceneName: Title

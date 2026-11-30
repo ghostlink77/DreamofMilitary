@@ -1,3 +1,4 @@
+using DreamOfMilitary.Localization;
 // ========================
 // MOPP 방호태세
 // ========================
@@ -144,9 +145,9 @@ public class MOPP : MonoBehaviour, IMinigame
         if (stageText != null)
         {
             if(_moppStage==5)
-                stageText.text = "α";
+                GameTextLocalization.Set(stageText, "α");
             else    
-                stageText.text = _moppStage.ToString();
+                GameTextLocalization.Set(stageText, _moppStage.ToString());
         }
     }
 

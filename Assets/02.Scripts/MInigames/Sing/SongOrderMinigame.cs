@@ -18,59 +18,14 @@ public sealed class SongOrderMinigame : MonoBehaviour, IMinigame
         [TextArea(1, 3)]
         public string[] phrases;
 
+        public string title;
+        public string Title => title;
         public string[] Phrases => phrases;
     }
 
     [Header("군가 목록 (곡마다 구절 수를 자유롭게 설정)")]
     [SerializeField]
-    private SongLyrics[] songs =
-    {
-        new SongLyrics
-        {
-            phrases = new[]
-            {
-                "백두산 정기 뻗은 삼천리 강산",
-                "무궁화 대한은 온누리의 빛",
-                "화랑의 핏줄타고 자라난 우리",
-                "그 이름 용감하다 대한 육군",
-                "앞으로 앞으로 용진 또 용진",
-                "우리는 영원한 조국의 방패"
-            }
-        },
-        new SongLyrics
-        {
-            phrases = new[]
-            {
-                "겨레의 늠름한 아들로 태어나",
-                "조국을 지키는 보람찬 길에서",
-                "우리는 젊음을 함께 사르며",
-                "깨끗이 피고 질 무궁화 꽃이다"
-            }
-        },
-        new SongLyrics
-        {
-            phrases = new[]
-            {
-                "높은 산 깊은 골 적막한 산하",
-                "눈 내린 전선을 우리는 간다",
-                "젊은 넋 숨져간 그 때 그 자리",
-                "상처 입은 노송(老松)은 말을 잊었네",
-                "전우여 들리는가 그 성난 목소리",
-                "전우여 보이는가 한 맺힌 눈동자"
-            }
-        },
-        new SongLyrics
-        {
-            phrases = new[]
-            {
-                "사나이로 태어나서 할 일도 많다만",
-                "너와 나 나라지키는 영광에 살았다",
-                "전투와 전투 속에 맺어진 전우야",
-                "산봉우리에 해 뜨고 해가 질 적에",
-                "부모형제 나를 믿고 단잠을 이룬다"
-            }
-        }
-    };
+    private SongLyrics[] songs = Array.Empty<SongLyrics>();
 
     [Header("처음부터 씬에 배치한 구절 버튼")]
     [SerializeField] private SongPhraseButton[] phraseButtons;
@@ -85,6 +40,8 @@ public sealed class SongOrderMinigame : MonoBehaviour, IMinigame
     private Action<MinigameJudgement> onCompleted;
     private int nextRequiredOrder;
     private bool isRunning;
+
+    public IReadOnlyList<SongLyrics> Songs => songs;
 
     private const int TierOnePhraseCount = 3;
     private const int TierTwoPhraseCount = 4;
@@ -251,6 +208,7 @@ public sealed class SongOrderMinigame : MonoBehaviour, IMinigame
 
     private void ShowSong(string[] phrases, int phraseCount)
     {
+        var firstPhraseIndex = 0;
         var phraseOrders = new List<int>();
         for (var index = 0; index < phraseCount; index++)
         {
@@ -268,7 +226,7 @@ public sealed class SongOrderMinigame : MonoBehaviour, IMinigame
         for (var index = 0; index < activePhraseButtons.Count; index++)
         {
             var phraseOrder = phraseOrders[index];
-            activePhraseButtons[index].SetPhrase(phrases[phraseOrder], phraseOrder);
+            activePhraseButtons[index].SetPhrase(phrases[firstPhraseIndex + phraseOrder], phraseOrder);
         }
     }
 
