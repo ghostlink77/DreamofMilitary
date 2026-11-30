@@ -1,3 +1,4 @@
+using DreamOfMilitary.Localization;
 using DreamOfMilitary.Routine;
 using DreamOfMilitary.Audio;
 using System;
@@ -218,7 +219,7 @@ public class RepairGameController : MonoBehaviour, IMinigame
     private void UpdateProgressUI()
     {
         repairCountSlider.value = _removedScrewCount;
-        countText.text = $"{_removedScrewCount} / {_targetScrewCount}";
+        GameTextLocalization.Set(countText, $"{_removedScrewCount} / {_targetScrewCount}");
     }
 
     private void Complete(MinigameJudgement judgement)

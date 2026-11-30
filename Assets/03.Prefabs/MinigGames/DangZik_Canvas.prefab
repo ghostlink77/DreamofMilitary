@@ -1687,6 +1687,7 @@ GameObject:
   - component: {fileID: 776253546175717898}
   - component: {fileID: 5695277410045598825}
   - component: {fileID: 1117316402952098321}
+  - component: {fileID: 2333294586579258107}
   m_Layer: 0
   m_Name: Instruction
   m_TagString: Untagged
@@ -1814,6 +1815,31 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &2333294586579258107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8470759022434274290}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5829d590eb8b8b40aedcc95788441a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DreamOfMilitary.Localization.LocalizedGameText
+  korean: "\uD45C\uC2DC \uAD6C\uAC04\uC5D0\uB294 \uAE68\uC5B4 \uC788\uAE30 \xB7 \uD074\uB9AD
+    \uC720\uC9C0"
+  captured: 1
+  koreanTMPFont: {fileID: 11400000, guid: 550b534b77c03e04099cfe99ad960ac7, type: 2}
+  koreanMaterial: {fileID: 8110049854954013995, guid: 550b534b77c03e04099cfe99ad960ac7, type: 2}
+  koreanTMPStyle: 0
+  koreanWeight: 400
+  koreanLegacyFont: {fileID: 0}
+  koreanLegacyStyle: 0
+  koreanSize: 21
+  koreanMin: 18
+  koreanMax: 72
+  koreanAutoSize: 0
 --- !u!1 &8902878581642128633
 GameObject:
   m_ObjectHideFlags: 0
@@ -1900,6 +1926,7 @@ GameObject:
   - component: {fileID: 6535767628975895803}
   - component: {fileID: 1792341705401575130}
   - component: {fileID: 3265309845949620860}
+  - component: {fileID: 8669565947884079826}
   m_Layer: 5
   m_Name: Count_Text
   m_TagString: Untagged
@@ -1968,3 +1995,27 @@ MonoBehaviour:
     m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: 52 / 72
+--- !u!114 &8669565947884079826
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9126163171595579832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5829d590eb8b8b40aedcc95788441a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DreamOfMilitary.Localization.LocalizedGameText
+  korean: 52 / 72
+  captured: 1
+  koreanTMPFont: {fileID: 0}
+  koreanMaterial: {fileID: 0}
+  koreanTMPStyle: 0
+  koreanWeight: 0
+  koreanLegacyFont: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  koreanLegacyStyle: 0
+  koreanSize: 40
+  koreanMin: 3
+  koreanMax: 40
+  koreanAutoSize: 0

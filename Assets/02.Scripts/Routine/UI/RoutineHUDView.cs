@@ -1,3 +1,4 @@
+using DreamOfMilitary.Localization;
 using DG.Tweening;
 using DreamOfMilitary.Routine;
 using TMPro;
@@ -53,7 +54,7 @@ public class RoutineHUDView : MonoBehaviour
 
     private void OnCommandShown(string command, int current, int total)
     {
-        commandText.text = command;
+        GameTextLocalization.Set(commandText, command);
         PlayCommandAnimation();
     }
 

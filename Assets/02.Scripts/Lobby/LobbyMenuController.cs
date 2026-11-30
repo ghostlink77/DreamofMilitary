@@ -1,3 +1,4 @@
+using DreamOfMilitary.Localization;
 using DreamOfMilitary.Progression;
 using UnityEngine;
 using UnityEngine.UI;
@@ -37,7 +38,7 @@ public sealed class LobbyMenuController : MonoBehaviour
         var gameState = GameState.Instance;
 
         RefreshRankUI(gameState.CurrentRank);
-        serviceMonthsText.text = $"복무 {gameState.ServiceMonths}개월 차";
+        GameTextLocalization.Format(serviceMonthsText, "복무 {0}개월 차", gameState.ServiceMonths);
 
         var routineFlow = DreamOfMilitary.Routine.RoutineFlowController.Instance;
         _canTakeExam = routineFlow.RefreshLobbyPointUI(pointSlider, pointText);
@@ -45,7 +46,7 @@ public sealed class LobbyMenuController : MonoBehaviour
         if (_canTakeExam)
         {
             stageButton.image.sprite = promotionExamButtonSprite;
-            stageButtonText.text = routineFlow.IsDischargeExam() ? "전역 심사" : "진급 심사";
+            GameTextLocalization.Set(stageButtonText, routineFlow.IsDischargeExam() ? "전역 심사" : "진급 심사");
         }
     }
 
@@ -61,7 +62,7 @@ public sealed class LobbyMenuController : MonoBehaviour
 
         SetRankLayer(rank);
         portraitImage.sprite = rankUI.PortraitSprite;
-        rankText.text = rankUI.RankText;
+        GameTextLocalization.Set(rankText, rankUI.RankText);
     }
 
     private void SetRankLayer(MilitaryRank rank)

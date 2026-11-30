@@ -1,3 +1,4 @@
+using DreamOfMilitary.Localization;
 using DreamOfMilitary.Audio;
 using DreamOfMilitary.Progression;
 using DreamOfMilitary.Routine;
@@ -39,7 +40,7 @@ public sealed class SettingsMenu : MonoBehaviour
     private bool previousCursorVisible;
     private GameObject previousSelection;
 
-    public static bool BlocksGameplayInput => openMenu != null || Time.frameCount == lastClosedFrame || TrainingHelpMenu.BlocksGameplayInput;
+    public static bool BlocksGameplayInput => openMenu != null || Time.frameCount == lastClosedFrame || TrainingHelpMenu.BlocksGameplayInput || DreamOfMilitary.Localization.LanguageSelector.BlocksGameplayInput;
 
     private void Awake()
     {
@@ -48,7 +49,7 @@ public sealed class SettingsMenu : MonoBehaviour
         deleteSaveButton.onClick.AddListener(DeleteSave);
         retryTrainingButton.onClick.AddListener(RetryTraining);
         trainingSelectionButton.onClick.AddListener(SelectTraining);
-        trainingHelpButton.onClick.AddListener(OpenHelp);
+        trainingHelpButton.gameObject.SetActive(false);
         sessionHelpButton.onClick.AddListener(OpenHelp);
         trainingTimeLimitToggle.onValueChanged.AddListener(SetTimeLimit);
         if (trainingTimeLimitLabel == null) trainingTimeLimitLabel = trainingTimeLimitToggle.GetComponentInChildren<TMP_Text>(true);
@@ -67,6 +68,7 @@ public sealed class SettingsMenu : MonoBehaviour
     {
         RefreshSettingsButtonVisibility();
         if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
+        if (DreamOfMilitary.Localization.LanguageSelector.ConsumeEscape()) return;
         if (TrainingHelpMenu.ConsumeEscape()) return;
         if (confirmationRoot.activeSelf) CancelAbandon();
         else if (panel.activeSelf) Close();
@@ -108,8 +110,9 @@ public sealed class SettingsMenu : MonoBehaviour
         var flow = RoutineFlowController.Instance;
         var running = flow != null && flow.IsSessionRunning;
         var training = running && flow.CurrentRunMode == RoutineRunMode.Training;
-        var session = running && !training;
+        var session = running && (flow.CurrentRunMode == RoutineRunMode.Routine || flow.CurrentRunMode == RoutineRunMode.Exam);
         trainingControls.SetActive(training);
+        trainingHelpButton.gameObject.SetActive(false);
         sessionHelpButton.gameObject.SetActive(session);
         abandonButton.gameObject.SetActive(session);
         if (training)
@@ -119,7 +122,7 @@ public sealed class SettingsMenu : MonoBehaviour
         }
 
         if (session)
-            abandonText.text = flow.CurrentRunMode == RoutineRunMode.Exam ? "심사 때려치기" : "일과 때려치기";
+            GameTextLocalization.Set(abandonText, flow.CurrentRunMode == RoutineRunMode.Exam ? "심사 때려치기" : "일과 때려치기");
         RefreshSettingsButtonVisibility();
     }
 
@@ -174,13 +177,14 @@ public sealed class SettingsMenu : MonoBehaviour
         var flow = RoutineFlowController.Instance;
         var runner = FindFirstObjectByType<RoutineRunner>();
         var seconds = runner != null && runner.CurrentDefinition != null ? runner.CurrentDefinition.TimeLimitSeconds : 5f;
-        trainingTimeLimitLabel.text = flow == null || flow.TrainingTimeLimitEnabled
-            ? $"제한시간 {Mathf.RoundToInt(seconds)}초"
-            : "제한시간 없음";
+        GameTextLocalization.Format(trainingTimeLimitLabel, flow == null || flow.TrainingTimeLimitEnabled ? "제한시간 {0}초" : "제한시간 없음", Mathf.RoundToInt(seconds));
     }
 
     private void OpenHelp()
     {
+        var flow = RoutineFlowController.Instance;
+        if (flow == null || !flow.IsSessionRunning || flow.CurrentRunMode == RoutineRunMode.Training) return;
+
         var showDeveloperPanel = _developerPanel != null && _developerPanel.activeSelf;
         if (!TrainingHelpMenu.OpenFromSettings(() =>
         {
@@ -195,12 +199,12 @@ public sealed class SettingsMenu : MonoBehaviour
 
     private void UpdateMusicValue(float value)
     {
-        if (musicValueText != null) musicValueText.text = $"{Mathf.RoundToInt(value * 100f)}%";
+        if (musicValueText != null) GameTextLocalization.Set(musicValueText, $"{Mathf.RoundToInt(value * 100f)}%");
     }
 
     private void UpdateEffectsValue(float value)
     {
-        if (effectsValueText != null) effectsValueText.text = $"{Mathf.RoundToInt(value * 100f)}%";
+        if (effectsValueText != null) GameTextLocalization.Set(effectsValueText, $"{Mathf.RoundToInt(value * 100f)}%");
     }
 
     private void BuildDeveloperTools()
@@ -217,7 +221,7 @@ public sealed class SettingsMenu : MonoBehaviour
         root.GetComponent<SettingsPanelGraphic>().color = Color.white;
         root.SetActive(false);
 
-        var font = musicValueText != null ? musicValueText.font : null;
+        var font = GameTextLocalization.KoreanFont(musicValueText);
         var title = CreateDeveloperText(root.transform, "개발자", font, 16, new Vector2(4f, -7f), new Vector2(104f, 26f), TextAlignmentOptions.Center);
         title.fontStyle = FontStyles.Bold;
         CreateDeveloperRow(root.transform, "점수", 1, font);
@@ -233,6 +237,7 @@ public sealed class SettingsMenu : MonoBehaviour
         developerDeleteSaveButton.gameObject.SetActive(false);
         root.transform.SetAsLastSibling();
         _developerPanel = root;
+        GameTextLocalization.BindHierarchy(root);
         RefreshDeveloperValues();
     }
 
@@ -264,8 +269,8 @@ public sealed class SettingsMenu : MonoBehaviour
     {
         var state = GameState.Instance;
         if (state == null) return;
-        if (_developerScoreText != null) _developerScoreText.text = $"점수 {state.TotalPoints}";
-        if (_developerRankText != null) _developerRankText.text = $"계급 {GetRankName(state.CurrentRank)}";
+        if (_developerScoreText != null) GameTextLocalization.Format(_developerScoreText, "점수 {0}", state.TotalPoints);
+        if (_developerRankText != null) GameTextLocalization.Format(_developerRankText, "계급 {0}", GetRankName(state.CurrentRank));
     }
 
     private static string GetRankName(MilitaryRank rank)
@@ -305,9 +310,9 @@ public sealed class SettingsMenu : MonoBehaviour
     private void AskToAbandon()
     {
         var flow = RoutineFlowController.Instance;
-        confirmationText.text = flow.CurrentRunMode == RoutineRunMode.Exam
+        GameTextLocalization.Set(confirmationText, flow.CurrentRunMode == RoutineRunMode.Exam
             ? "정말 심사를 종료하시겠습니까?"
-            : "정말 일과를 종료하시겠습니까?";
+            : "정말 일과를 종료하시겠습니까?");
         confirmationRoot.SetActive(true);
         cancelButton.Select();
     }

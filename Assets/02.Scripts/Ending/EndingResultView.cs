@@ -1,3 +1,4 @@
+using DreamOfMilitary.Localization;
 using DreamOfMilitary.Progression;
 using TMPro;
 using UnityEngine;
@@ -49,16 +50,16 @@ public sealed class EndingResultView : MonoBehaviour
         var totalCount = successCount + failureCount;
         var grade = CalculateGrade(successCount, totalCount);
 
-        serviceMonthsText.text = $"{GameState.Instance.ServiceMonths}개월";
-        successCountText.text = successCount.ToString();
-        failureCountText.text = failureCount.ToString();
+        GameTextLocalization.Format(serviceMonthsText, "{0}개월", GameState.Instance.ServiceMonths);
+        GameTextLocalization.Set(successCountText, successCount.ToString());
+        GameTextLocalization.Set(failureCountText, failureCount.ToString());
 
-        gradeText.text = grade.ToString();
+        GameTextLocalization.Set(gradeText, grade.ToString());
         gradeText.color = GetGradeColor(grade);
         gradeText.outlineColor = Color.black;
         gradeText.outlineWidth = 0.2f;
 
-        summaryText.text = GetGradeSummary(grade);
+        GameTextLocalization.Set(summaryText, GetGradeSummary(grade));
     }
 
     private static EndingGrade CalculateGrade(int successCount, int totalCount)

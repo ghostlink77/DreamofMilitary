@@ -1,3 +1,4 @@
+using DreamOfMilitary.Localization;
 using DG.Tweening;
 using DreamOfMilitary.Progression;
 using DreamOfMilitary.Routine;
@@ -149,7 +150,7 @@ public sealed class RoutineProgressView : MonoBehaviour
         var remaining = total - current;
         var goalText = progressionConfig.IsDischargeExam(snapshot) ? "전역까지" : "승급까지";
 
-        examProgressText.text = $"{goalText} {_examSuccessCount}/{requiredSuccessCount}\n남은 종목 : {remaining}";
+        GameTextLocalization.Format(examProgressText, "{0} {1}/{2}\n남은 종목 : {3}", goalText, _examSuccessCount, requiredSuccessCount, remaining);
     }
 
     private void InitializeFeedbackTextScales()
@@ -179,6 +180,9 @@ public sealed class RoutineProgressView : MonoBehaviour
             SetActive(feedbackRoot, true);
             return;
         }
+
+        // Feedback owns its message; a shared text prefab may carry another source.
+        GameTextLocalization.Set(feedbackText, isSuccess ? "성공!" : "실패!");
 
         var textRectTransform = feedbackText.rectTransform;
 

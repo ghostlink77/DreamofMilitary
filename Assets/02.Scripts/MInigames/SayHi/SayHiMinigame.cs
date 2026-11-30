@@ -1,3 +1,4 @@
+using DreamOfMilitary.Localization;
 using System;
 using System.Collections.Generic;
 using DreamOfMilitary.Routine;
@@ -219,7 +220,7 @@ public sealed class SayHiMinigame : MonoBehaviour, IMinigame
                 int randomIndex =
                     UnityEngine.Random.Range(0, validTexts.Count);
 
-                successText.text = validTexts[randomIndex];
+                GameTextLocalization.Set(successText, validTexts[randomIndex]);
             }
         }
     }

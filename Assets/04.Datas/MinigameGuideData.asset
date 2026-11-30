@@ -57,8 +57,8 @@ MonoBehaviour:
       \uAC1C\uC218\uB97C \uC120\uD0DD\uD558\uC138\uC694."
   - prefab: {fileID: 7013333293897079636, guid: fad802b50d7450146804c5dd230664f4, type: 3}
     title: "\uC7A5\uBE44 \uC218\uB9AC"
-    instructions: "\uB098\uC0AC \uC704\uC5D0\uC11C \uB9C8\uC6B0\uC2A4\uB97C \uB204\uB974\uACE0
-      \uC788\uC5B4 \uB098\uC0AC\uB97C \uD478\uC138\uC694."
+    instructions: "\uB450 \uD654\uBA74\uC5D0\uC11C \uBAA8\uB4E0 \uB098\uC0AC\uB97C
+      \uD074\uB9AD\uD558\uC5EC \uC7A5\uBE44\uB97C \uBD84\uD574\uD558\uC138\uC694"
   - prefab: {fileID: 7013333293897079636, guid: d1802e78ab5ea194a9ffc734cf072a97, type: 3}
     title: "\uAC04\uBD80 \uACBD\uB840"
     instructions: "\uC9C0\uB098\uAC00\uB294 \uC778\uBB3C\uC744 \uAD6C\uBD84\uD574

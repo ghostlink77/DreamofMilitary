@@ -1,3 +1,4 @@
+using DreamOfMilitary.Localization;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -29,8 +30,8 @@ public sealed class LobbyTooltipView : MonoBehaviour
         }
 
         owner = target;
-        titleText.text = text.Title;
-        bodyText.text = text.Body;
+        GameTextLocalization.Set(titleText, text.Title);
+        GameTextLocalization.Set(bodyText, text.Body);
         var bodyHeight = Mathf.Ceil(bodyText.preferredHeight);
         bodyText.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, bodyHeight);
         panel.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, bodyHeight + 80f);

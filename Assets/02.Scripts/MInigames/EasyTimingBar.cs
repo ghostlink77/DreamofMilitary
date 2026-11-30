@@ -1,3 +1,4 @@
+using DreamOfMilitary.Localization;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -44,7 +45,7 @@ public sealed class EasyTimingBar : MonoBehaviour
         windowImage.color = highlighted
             ? new Color(1f, 0.08f, 0.08f, 0.95f)
             : new Color(1f, 1f, 1f, 0.48f);
-        if (instruction.text != message) instruction.text = message;
+        GameTextLocalization.Set(instruction, message);
     }
 
     public void Hide()

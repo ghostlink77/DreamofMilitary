@@ -1,3 +1,4 @@
+using DreamOfMilitary.Localization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -120,10 +121,11 @@ public sealed class TrainingMenu : MonoBehaviour
 
             var card = Instantiate(cardTemplate, grid);
             card.name = "GameCard_" + definition.Id;
-            card.GetComponentInChildren<Text>(true).text = available ? presentation.title : "???";
+            GameTextLocalization.Set(card.GetComponentInChildren<Text>(true), available ? presentation.title : "???");
             var image = card.transform.Find("Preview").GetComponent<Image>();
             image.sprite = presentation.artwork;
             image.enabled = available && presentation.artwork != null;
+            DreamOfMilitary.Localization.LocalizedImageText.RefreshFor(image);
             image.rectTransform.anchorMin = image.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
             image.rectTransform.pivot = new Vector2(0.5f, 0.5f);
             image.rectTransform.anchoredPosition = new Vector2(0f, 15f) + presentation.iconOffset;
@@ -147,10 +149,11 @@ public sealed class TrainingMenu : MonoBehaviour
         else
         {
             ClearButtons(difficultyButtons);
-            gameTitle.text = "훈련 선택";
-            instructions.text = string.Empty;
-            timeLimit.text = string.Empty;
+            GameTextLocalization.Set(gameTitle, "훈련 선택");
+            GameTextLocalization.Set(instructions, string.Empty);
+            GameTextLocalization.Set(timeLimit, string.Empty);
             preview.enabled = false;
+            DreamOfMilitary.Localization.LocalizedImageText.RefreshFor(preview);
             lyricsButton.gameObject.SetActive(false);
         }
         closeButton.Select();
@@ -191,10 +194,11 @@ public sealed class TrainingMenu : MonoBehaviour
         }
         variants.Sort((a, b) => a.DifficultyTier.CompareTo(b.DifficultyTier));
         var presentation = GetPresentation(variants[0]);
-        gameTitle.text = presentation.title;
-        instructions.text = presentation.instructions;
+        GameTextLocalization.Set(gameTitle, presentation.title);
+        GameTextLocalization.Set(instructions, presentation.instructions);
         preview.sprite = presentation.screenshot;
         preview.enabled = presentation.screenshot != null;
+        DreamOfMilitary.Localization.LocalizedImageText.RefreshFor(preview);
         lyricsButton.gameObject.SetActive(prefab.GetComponentInChildren<SongOrderMinigame>(true) != null);
         Button firstAvailable = null;
         foreach (var definition in variants)
@@ -202,8 +206,7 @@ public sealed class TrainingMenu : MonoBehaviour
             var available = unlocked.Contains(definition);
             var button = Instantiate(difficultyTemplate, difficultyRoot);
             button.name = "Difficulty_" + definition.DifficultyTier;
-            button.GetComponentInChildren<Text>(true).text =
-                DifficultyName(definition.DifficultyTier) + (available ? string.Empty : " (잠김)");
+            GameTextLocalization.Set(button.GetComponentInChildren<Text>(true), DifficultyName(definition.DifficultyTier) + (available ? string.Empty : " (잠김)"));
             button.interactable = available;
             if (available)
             {
@@ -236,7 +239,7 @@ public sealed class TrainingMenu : MonoBehaviour
     private void RefreshTimeLimitText()
     {
         if (selectedDefinition == null) return;
-        timeLimit.text = $"제한시간 {selectedDefinition.TimeLimitSeconds:0.#}초";
+        GameTextLocalization.Format(timeLimit, "제한시간 {0:0.#}초", selectedDefinition.TimeLimitSeconds);
     }
 
     private void ShowLyrics()
@@ -249,7 +252,7 @@ public sealed class TrainingMenu : MonoBehaviour
         {
             var songIndex = index;
             var button = Instantiate(lyricsTabTemplate, lyricsTabs);
-            button.GetComponentInChildren<Text>(true).text = songGame.Songs[index].Title;
+            GameTextLocalization.Set(button.GetComponentInChildren<Text>(true), songGame.Songs[index].Title);
             button.onClick.AddListener(() => SelectSong(songGame, songIndex, button));
             button.gameObject.SetActive(true);
             songButtons.Add(button);
@@ -261,7 +264,7 @@ public sealed class TrainingMenu : MonoBehaviour
 
     private void SelectSong(SongOrderMinigame songGame, int index, Button selectedButton)
     {
-        lyricsText.text = string.Join("\n\n", songGame.Songs[index].Phrases);
+        GameTextLocalization.Set(lyricsText, string.Join("\n\n", songGame.Songs[index].Phrases));
         foreach (var button in songButtons)
         {
             button.GetComponent<Outline>().effectColor =

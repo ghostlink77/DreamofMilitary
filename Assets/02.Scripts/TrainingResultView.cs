@@ -1,3 +1,4 @@
+using DreamOfMilitary.Localization;
 using System;
 using DreamOfMilitary.Audio;
 using UnityEngine;
@@ -32,7 +33,7 @@ namespace DreamOfMilitary.Routine
         {
             retry = onRetry;
             select = onSelect;
-            resultText.text = success ? "훈련 성공!" : "훈련 실패";
+            GameTextLocalization.Set(resultText, success ? "훈련 성공!" : "훈련 실패");
             retryButton.interactable = true;
             selectionButton.interactable = true;
             resultRoot.SetActive(true);

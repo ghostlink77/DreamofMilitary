@@ -1,3 +1,4 @@
+using DreamOfMilitary.Localization;
 using System;
 using System.Collections;
 using TMPro;
@@ -56,8 +57,8 @@ namespace DreamOfMilitary.Routine
 
             StopPresentation();
 
-            titleText.text = $"복무 {serviceMonths}개월 차";
-            resultText.text = resultMessage;
+            GameTextLocalization.Format(titleText, "복무 {0}개월 차", serviceMonths);
+            GameTextLocalization.Set(resultText, resultMessage);
             _onContinue = onContinue;
 
             continueButton.interactable = false;

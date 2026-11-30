@@ -1,3 +1,4 @@
+using DreamOfMilitary.Localization;
 using System;
 using DreamOfMilitary.Audio;
 using DreamOfMilitary.Routine;
@@ -84,11 +85,12 @@ public sealed class TrainingHelpMenu : MonoBehaviour
     private bool TryOpen(Action onClosed)
     {
         if (isOpen || !runner.IsRunning || runner.CurrentDefinition == null) return false;
+        if (onClosed != null && runner.CurrentRunMode == RoutineRunMode.Training) return false;
         if (onClosed == null &&
             (runner.CurrentRunMode != RoutineRunMode.Training || SettingsMenu.BlocksGameplayInput)) return false;
         if (!guideData.TryGet(runner.CurrentDefinition.Prefab, out var guide)) return false;
-        titleText.text = guide.Title;
-        instructionsText.text = guide.Instructions;
+        GameTextLocalization.Set(titleText, guide.Title);
+        GameTextLocalization.Set(instructionsText, guide.Instructions);
         var tccc = UnityEngine.Object.FindFirstObjectByType<TCCC>();
         treatmentTargets.Clear();
         if (tccc != null && tccc.TreatmentPreviewTargets != null)
@@ -152,7 +154,7 @@ public sealed class TrainingHelpMenu : MonoBehaviour
         var labelGo = new GameObject("Label", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
         labelGo.transform.SetParent(go.transform, false);
         var labelRect = (RectTransform)labelGo.transform; labelRect.anchorMin = Vector2.zero; labelRect.anchorMax = Vector2.one; labelRect.offsetMin = Vector2.zero; labelRect.offsetMax = Vector2.zero;
-        var label = labelGo.GetComponent<TextMeshProUGUI>(); label.text = "처치 부위 보기"; label.font = titleText.font; label.fontSize = 22f; label.color = Color.black; label.alignment = TextAlignmentOptions.Center; label.raycastTarget = false;
+        var label = labelGo.GetComponent<TextMeshProUGUI>(); label.text = "처치 부위 보기"; label.font = GameTextLocalization.KoreanFont(titleText); label.fontSize = 22f; label.color = Color.black; label.alignment = TextAlignmentOptions.Center; label.raycastTarget = false; GameTextLocalization.Set(label, "처치 부위 보기");
         var trigger = go.GetComponent<UnityEngine.EventSystems.EventTrigger>();
         trigger.triggers = new List<UnityEngine.EventSystems.EventTrigger.Entry>();
         var enter = new UnityEngine.EventSystems.EventTrigger.Entry { eventID = UnityEngine.EventSystems.EventTriggerType.PointerEnter };

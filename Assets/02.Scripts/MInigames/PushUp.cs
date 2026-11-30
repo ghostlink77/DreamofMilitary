@@ -1,3 +1,4 @@
+using DreamOfMilitary.Localization;
 // ========================
 // 팔굽혀펴기
 // ========================
@@ -133,7 +134,7 @@ public class PushUp : MonoBehaviour, IMinigame
         downSprite.SetActive(isPushingDown);
 
         pushUpCountSlider.value = _pushUpCount;
-        countText.text = $"{_pushUpCount}/{_successCount}";
+        GameTextLocalization.Set(countText, $"{_pushUpCount}/{_successCount}");
     }
 
     private void OnDisable()

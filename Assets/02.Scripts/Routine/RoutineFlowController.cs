@@ -1,3 +1,4 @@
+using DreamOfMilitary.Localization;
 using System;
 using System.Collections.Generic;
 using DreamOfMilitary.Progression;
@@ -235,7 +236,7 @@ namespace DreamOfMilitary.Routine
             pointSlider.maxValue = requiredPoints;
             pointSlider.value = state.TotalPoints;
             pointSlider.interactable = false;
-            pointText.text = $"{state.TotalPoints} / {requiredPoints}";
+            GameTextLocalization.Set(pointText, $"{state.TotalPoints} / {requiredPoints}");
             return state.TotalPoints >= requiredPoints;
         }
 

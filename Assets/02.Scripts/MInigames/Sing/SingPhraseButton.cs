@@ -1,3 +1,4 @@
+using DreamOfMilitary.Localization;
 using DreamOfMilitary.Audio;
 using UnityEngine;
 using UnityEngine.UI;
@@ -39,7 +40,7 @@ public sealed class SongPhraseButton : MonoBehaviour
         PhraseOrder = phraseOrder;
         if (phraseText != null)
         {
-            phraseText.text = phrase;
+            GameTextLocalization.Set(phraseText, phrase);
         }
 
         gameObject.SetActive(true);

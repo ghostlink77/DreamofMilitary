@@ -1,3 +1,4 @@
+using DreamOfMilitary.Localization;
 using System.Collections;
 using DG.Tweening;
 using DreamOfMilitary.Audio;
@@ -55,7 +56,7 @@ public sealed class LobbyCharacterDialogue : MonoBehaviour, IPointerClickHandler
         GameAudioController.Instance?.Playbutton();
         StopReaction();
         PlayRankReaction(GameState.Instance.CurrentRank);
-        dialogueText.text = line;
+        GameTextLocalization.Set(dialogueText, line);
         PositionBubble();
         ShowBubble();
     }

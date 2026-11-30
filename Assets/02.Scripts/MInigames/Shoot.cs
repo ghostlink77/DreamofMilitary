@@ -1,3 +1,4 @@
+using DreamOfMilitary.Localization;
 // ========================
 // 훈련 사격
 // ========================
@@ -482,7 +483,7 @@ public sealed class Shoot : MonoBehaviour, IMinigame
     {
         if (ammoText != null)
         {
-            ammoText.text = $"{_remainingAmmo} / {_maxAmmo}";
+            GameTextLocalization.Set(ammoText, $"{_remainingAmmo} / {_maxAmmo}");
         }
     }
 
@@ -490,7 +491,7 @@ public sealed class Shoot : MonoBehaviour, IMinigame
     {
         if (targetText != null)
         {
-            targetText.text = $"{_hitTargetCount} / {_maxTargetCount}";
+            GameTextLocalization.Set(targetText, $"{_hitTargetCount} / {_maxTargetCount}");
         }
     }
 

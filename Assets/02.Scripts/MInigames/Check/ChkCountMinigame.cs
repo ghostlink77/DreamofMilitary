@@ -1,3 +1,4 @@
+using DreamOfMilitary.Localization;
 using System;
 using DreamOfMilitary.Routine;
 using DreamOfMilitary.Audio;
@@ -129,11 +130,11 @@ public sealed class ChkCountMinigame : MonoBehaviour, IMinigame
             var minimumForThisEntry = Mathf.Clamp(minimumAbsentCount, 0, maximumForThisEntry);
             var absentCount = UnityEngine.Random.Range(minimumForThisEntry, maximumForThisEntry + 1);
 
-            absentCountTexts[index].text = $"{absentCount}";
+            GameTextLocalization.Set(absentCountTexts[index], $"{absentCount}");
             remainingCount -= absentCount;
         }
 
-        totalCountText.text = $"{totalCount}";
+        GameTextLocalization.Set(totalCountText, $"{totalCount}");
         correctCount = remainingCount;
     }
 
@@ -141,7 +142,7 @@ public sealed class ChkCountMinigame : MonoBehaviour, IMinigame
     {
         if (inputText != null)
         {
-            inputText.text = string.IsNullOrEmpty(input) ? "0" : $"{input}";
+            GameTextLocalization.Set(inputText, string.IsNullOrEmpty(input) ? "0" : $"{input}");
         }
     }
 

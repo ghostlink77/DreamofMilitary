@@ -1,3 +1,4 @@
+using DreamOfMilitary.Localization;
 using System;
 using DreamOfMilitary.Routine;
 using DreamOfMilitary.Audio;
@@ -238,10 +239,9 @@ public sealed class WalkMiniGameManager : MonoBehaviour, IMinigame, ITimeLimitRe
 
         countdownText.gameObject.SetActive(count > 0);
 
-        countdownText.text =
-            count > 0
+        GameTextLocalization.Set(countdownText, count > 0
                 ? count.ToString()
-                : string.Empty;
+                : string.Empty);
     }
 
 
@@ -252,7 +252,7 @@ public sealed class WalkMiniGameManager : MonoBehaviour, IMinigame, ITimeLimitRe
             return;
         }
 
-        countdownText.text = string.Empty;
+        GameTextLocalization.Set(countdownText, string.Empty);
         countdownText.gameObject.SetActive(false);
     }
 

@@ -1,0 +1,1760 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25bc9fd0acfcd3a4aa28f6bbb26dc547, type: 3}
+  m_Name: ImageTextCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::DreamOfMilitary.Localization.ImageTextCatalog
+  defaultFont: {fileID: 11400000, guid: b4e05c48e86652643baf936e1222ccf5, type: 2}
+  languageFonts:
+  - language: ko
+    font: {fileID: 11400000, guid: b4e05c48e86652643baf936e1222ccf5, type: 2}
+    outlinedMaterial: {fileID: 2100000, guid: 2089f9ff762b6da478958b632e2c7ea3, type: 2}
+  - language: en
+    font: {fileID: 11400000, guid: b4e05c48e86652643baf936e1222ccf5, type: 2}
+    outlinedMaterial: {fileID: 2100000, guid: 2089f9ff762b6da478958b632e2c7ea3, type: 2}
+  - language: ja
+    font: {fileID: 11400000, guid: 5bc3a9745bf619f46a75b81abaa94461, type: 2}
+    outlinedMaterial: {fileID: 2100000, guid: 2f4040f712176fa49a8ad58b414cc9e0, type: 2}
+  - language: zh
+    font: {fileID: 11400000, guid: 7b5a8fa6a7627f144a77b638e167638a, type: 2}
+    outlinedMaterial: {fileID: 2100000, guid: 96c7af8d80c628048b1b4543c1eed48b, type: 2}
+  textStyles:
+  - key: command.count
+    language: ko
+    font: {fileID: 11400000, guid: bb5d5ce64f801d4479b990f13fbefefd, type: 2}
+    material: {fileID: 744039884021793562, guid: bb5d5ce64f801d4479b990f13fbefefd, type: 2}
+    fontSizeMultiplier: 1
+  - key: command.clean
+    language: ko
+    font: {fileID: 11400000, guid: bb5d5ce64f801d4479b990f13fbefefd, type: 2}
+    material: {fileID: 744039884021793562, guid: bb5d5ce64f801d4479b990f13fbefefd, type: 2}
+    fontSizeMultiplier: 1
+  - key: command.duty
+    language: ko
+    font: {fileID: 11400000, guid: bb5d5ce64f801d4479b990f13fbefefd, type: 2}
+    material: {fileID: 744039884021793562, guid: bb5d5ce64f801d4479b990f13fbefefd, type: 2}
+    fontSizeMultiplier: 1
+  - key: command.shell
+    language: ko
+    font: {fileID: 11400000, guid: bb5d5ce64f801d4479b990f13fbefefd, type: 2}
+    material: {fileID: 744039884021793562, guid: bb5d5ce64f801d4479b990f13fbefefd, type: 2}
+    fontSizeMultiplier: 1
+  - key: command.mopp
+    language: ko
+    font: {fileID: 11400000, guid: bb5d5ce64f801d4479b990f13fbefefd, type: 2}
+    material: {fileID: 744039884021793562, guid: bb5d5ce64f801d4479b990f13fbefefd, type: 2}
+    fontSizeMultiplier: 1
+  - key: command.pushup
+    language: ko
+    font: {fileID: 11400000, guid: bb5d5ce64f801d4479b990f13fbefefd, type: 2}
+    material: {fileID: 744039884021793562, guid: bb5d5ce64f801d4479b990f13fbefefd, type: 2}
+    fontSizeMultiplier: 1
+  - key: command.repair
+    language: ko
+    font: {fileID: 11400000, guid: bb5d5ce64f801d4479b990f13fbefefd, type: 2}
+    material: {fileID: 744039884021793562, guid: bb5d5ce64f801d4479b990f13fbefefd, type: 2}
+    fontSizeMultiplier: 1
+  - key: command.salute
+    language: ko
+    font: {fileID: 11400000, guid: bb5d5ce64f801d4479b990f13fbefefd, type: 2}
+    material: {fileID: 744039884021793562, guid: bb5d5ce64f801d4479b990f13fbefefd, type: 2}
+    fontSizeMultiplier: 1
+  - key: command.shoot
+    language: ko
+    font: {fileID: 11400000, guid: bb5d5ce64f801d4479b990f13fbefefd, type: 2}
+    material: {fileID: 744039884021793562, guid: bb5d5ce64f801d4479b990f13fbefefd, type: 2}
+    fontSizeMultiplier: 1
+  - key: command.song
+    language: ko
+    font: {fileID: 11400000, guid: bb5d5ce64f801d4479b990f13fbefefd, type: 2}
+    material: {fileID: 744039884021793562, guid: bb5d5ce64f801d4479b990f13fbefefd, type: 2}
+    fontSizeMultiplier: 1
+  - key: command.tccc
+    language: ko
+    font: {fileID: 11400000, guid: bb5d5ce64f801d4479b990f13fbefefd, type: 2}
+    material: {fileID: 744039884021793562, guid: bb5d5ce64f801d4479b990f13fbefefd, type: 2}
+    fontSizeMultiplier: 1
+  - key: command.walk
+    language: ko
+    font: {fileID: 11400000, guid: bb5d5ce64f801d4479b990f13fbefefd, type: 2}
+    material: {fileID: 744039884021793562, guid: bb5d5ce64f801d4479b990f13fbefefd, type: 2}
+    fontSizeMultiplier: 1
+  - key: lyrics.1
+    language: ko
+    font: {fileID: 11400000, guid: bb5d5ce64f801d4479b990f13fbefefd, type: 2}
+    material: {fileID: 2100000, guid: ee54e38797eb37047925297559079e3b, type: 2}
+    fontSizeMultiplier: 1
+  - key: lyrics.2
+    language: ko
+    font: {fileID: 11400000, guid: bb5d5ce64f801d4479b990f13fbefefd, type: 2}
+    material: {fileID: 2100000, guid: ee54e38797eb37047925297559079e3b, type: 2}
+    fontSizeMultiplier: 1
+  - key: lyrics.3
+    language: ko
+    font: {fileID: 11400000, guid: bb5d5ce64f801d4479b990f13fbefefd, type: 2}
+    material: {fileID: 2100000, guid: ee54e38797eb37047925297559079e3b, type: 2}
+    fontSizeMultiplier: 1
+  - key: rank.private
+    language: ko
+    font: {fileID: 11400000, guid: 16ce3213ff4c37941945f06ba7730021, type: 2}
+    material: {fileID: 2120772673141994479, guid: 16ce3213ff4c37941945f06ba7730021, type: 2}
+    fontSizeMultiplier: 0.8679245
+  - key: button.routine
+    language: ko
+    font: {fileID: 11400000, guid: b4e05c48e86652643baf936e1222ccf5, type: 2}
+    material: {fileID: 4491797165477514300, guid: b4e05c48e86652643baf936e1222ccf5, type: 2}
+    fontSizeMultiplier: 0.78125
+  - key: button.promotion
+    language: ko
+    font: {fileID: 11400000, guid: b4e05c48e86652643baf936e1222ccf5, type: 2}
+    material: {fileID: 4491797165477514300, guid: b4e05c48e86652643baf936e1222ccf5, type: 2}
+    fontSizeMultiplier: 0.79787236
+  - key: button.discharge
+    language: ko
+    font: {fileID: 11400000, guid: b4e05c48e86652643baf936e1222ccf5, type: 2}
+    material: {fileID: 4491797165477514300, guid: b4e05c48e86652643baf936e1222ccf5, type: 2}
+    fontSizeMultiplier: 0.78125
+  images:
+  - sprite: {fileID: 1434982227144817344, guid: dde113398519a19418c1aa91d0a1f958, type: 3}
+    textureSize: {x: 1060, y: 1484}
+    labels:
+    - key: certificate.title
+      korean: "\uC804 \uC5ED \uC99D"
+      pixels:
+        serializedVersion: 2
+        x: 300
+        y: 190
+        width: 460
+        height: 140
+      fontSize: 110
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: certificate.subtitle
+      korean: "(\uAD70 \uACBD\uB825\uC99D\uBA85\uC11C)"
+      pixels:
+        serializedVersion: 2
+        x: 330
+        y: 329
+        width: 400
+        height: 65
+      fontSize: 49
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: certificate.months
+      korean: "\uBCF5\uBB34\uAC1C\uC6D4"
+      pixels:
+        serializedVersion: 2
+        x: 115
+        y: 480
+        width: 178
+        height: 78
+      fontSize: 43
+      rotation: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0
+    - key: certificate.records
+      korean: "\uBBF8\uB2C8\uAC8C\uC784\n\uAE30\uB85D"
+      pixels:
+        serializedVersion: 2
+        x: 115
+        y: 655
+        width: 178
+        height: 145
+      fontSize: 43
+      rotation: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0
+    - key: certificate.success
+      korean: "\uC131\uACF5 \uD69F\uC218"
+      pixels:
+        serializedVersion: 2
+        x: 321
+        y: 615
+        width: 188
+        height: 59
+      fontSize: 39
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: certificate.failure
+      korean: "\uC2E4\uD328 \uD69F\uC218"
+      pixels:
+        serializedVersion: 2
+        x: 526
+        y: 615
+        width: 198
+        height: 59
+      fontSize: 39
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: certificate.grade
+      korean: "\uB4F1\uAE09"
+      pixels:
+        serializedVersion: 2
+        x: 747
+        y: 615
+        width: 199
+        height: 59
+      fontSize: 39
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: certificate.summary
+      korean: "\uCD1D\uD3C9"
+      pixels:
+        serializedVersion: 2
+        x: 116
+        y: 976
+        width: 175
+        height: 85
+      fontSize: 43
+      rotation: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0
+  - sprite: {fileID: -8667291208878714213, guid: 9c70d941fc245c14f973383d29b23e63, type: 3}
+    textureSize: {x: 1024, y: 1536}
+    labels:
+    - key: board.heading
+      korean: "[ \uD604\uD669 ]"
+      pixels:
+        serializedVersion: 2
+        x: 312
+        y: 278
+        width: 390
+        height: 118
+      fontSize: 93
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: board.total
+      korean: "\uCD1D\uC6D0"
+      pixels:
+        serializedVersion: 2
+        x: 254
+        y: 441
+        width: 170
+        height: 105
+      fontSize: 77
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: board.leave
+      korean: "\uD734\uAC00"
+      pixels:
+        serializedVersion: 2
+        x: 254
+        y: 590
+        width: 170
+        height: 105
+      fontSize: 77
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: board.out
+      korean: "\uC678\uCD9C"
+      pixels:
+        serializedVersion: 2
+        x: 254
+        y: 742
+        width: 170
+        height: 105
+      fontSize: 77
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: board.hospital
+      korean: "\uD6C4\uC1A1"
+      pixels:
+        serializedVersion: 2
+        x: 254
+        y: 891
+        width: 170
+        height: 105
+      fontSize: 77
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: board.duty
+      korean: "\uB2F9\uC9C1"
+      pixels:
+        serializedVersion: 2
+        x: 254
+        y: 1038
+        width: 170
+        height: 105
+      fontSize: 77
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: board.present
+      korean: "\uC810\uD638\uC778\uC6D0"
+      pixels:
+        serializedVersion: 2
+        x: 254
+        y: 1218
+        width: 285
+        height: 105
+      fontSize: 77
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: unit.people
+      korean: "\uBA85"
+      pixels:
+        serializedVersion: 2
+        x: 775
+        y: 1220
+        width: 90
+        height: 105
+      fontSize: 77
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+  - sprite: {fileID: -8556848763143837285, guid: 521a441c23fb74241bb91000cc1f8169, type: 3}
+    textureSize: {x: 1672, y: 941}
+    labels:
+    - key: mopp.stage
+      korean: "\uB2E8\uACC4!"
+      pixels:
+        serializedVersion: 2
+        x: 188
+        y: 133
+        width: 270
+        height: 116
+      fontSize: 106
+      rotation: 8
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0
+    - key: mopp.gear
+      korean: "\uCC29\uC6A9 \uB2E8\uACC4"
+      pixels:
+        serializedVersion: 2
+        x: 1228
+        y: 52
+        width: 216
+        height: 69
+      fontSize: 50
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: mopp.suffix
+      korean: "\uB2E8\uACC4"
+      pixels:
+        serializedVersion: 2
+        x: 1022
+        y: 133
+        width: 72
+        height: 56
+      fontSize: 37
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: mopp.suffix
+      korean: "\uB2E8\uACC4"
+      pixels:
+        serializedVersion: 2
+        x: 1022
+        y: 209
+        width: 72
+        height: 56
+      fontSize: 37
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: mopp.suffix
+      korean: "\uB2E8\uACC4"
+      pixels:
+        serializedVersion: 2
+        x: 1022
+        y: 285
+        width: 72
+        height: 56
+      fontSize: 37
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: mopp.suffix
+      korean: "\uB2E8\uACC4"
+      pixels:
+        serializedVersion: 2
+        x: 1022
+        y: 361
+        width: 72
+        height: 56
+      fontSize: 37
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: mopp.alpha
+      korean: "\uC54C\uD30C"
+      pixels:
+        serializedVersion: 2
+        x: 995
+        y: 436
+        width: 100
+        height: 62
+      fontSize: 38
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+  - sprite: {fileID: 824820995629225528, guid: d48e5f13527e4584fbfe9fa439017a9c, type: 3}
+    textureSize: {x: 1672, y: 941}
+    labels:
+    - key: news.breaking
+      korean: "\uC18D\uBCF4"
+      pixels:
+        serializedVersion: 2
+        x: 666
+        y: 99
+        width: 90
+        height: 46
+      fontSize: 34
+      rotation: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0
+    - key: news.headline
+      korean: "\uC815\uBD80, \uAD70 \uC0AC\uAE30 \uC99D\uAC15 \uC704\uD574\n\u2018\uC804\uC5ED
+        \uC131\uACFC\uC81C\u2019\n\uB3C4\uC785 \uBC1C\uD45C"
+      pixels:
+        serializedVersion: 2
+        x: 654
+        y: 150
+        width: 213
+        height: 136
+      fontSize: 31
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+  - sprite: {fileID: -1616104302464438562, guid: 9f64f68ef98893449a135d2054c0ec5c, type: 3}
+    textureSize: {x: 1920, y: 1080}
+    labels:
+    - key: news.breaking
+      korean: "\uC18D\uBCF4"
+      pixels:
+        serializedVersion: 2
+        x: 1474
+        y: 86
+        width: 124
+        height: 71
+      fontSize: 57
+      rotation: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0
+    - key: news.headline
+      korean: "\uC815\uBD80, \uAD70 \uC0AC\uAE30 \uC99D\uAC15 \uC704\uD574\n\u2018\uC804\uC5ED
+        \uC131\uACFC\uC81C\u2019\n\uB3C4\uC785 \uBC1C\uD45C"
+      pixels:
+        serializedVersion: 2
+        x: 1443
+        y: 165
+        width: 434
+        height: 232
+      fontSize: 61
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: news.consequence
+      korean: "\uC870\uAE30\uC804\uC5ED \uD558\uAC70\uB098,\n\uC9C0\uC5F0\uC804\uC5ED\uD560
+        \uC218 \uC788\uC5B4"
+      pixels:
+        serializedVersion: 2
+        x: 1120
+        y: 451
+        width: 640
+        height: 162
+      fontSize: 65
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+  - sprite: {fileID: -2246937053463970610, guid: dcdb002456d43b445953880be09b6915, type: 3}
+    textureSize: {x: 1672, y: 941}
+    labels:
+    - key: story.early
+      korean: "\uC870\uAE30"
+      pixels:
+        serializedVersion: 2
+        x: 320
+        y: 554
+        width: 85
+        height: 70
+      fontSize: 48
+      rotation: 10
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0
+    - key: story.discharge
+      korean: "\uC804\uC5ED"
+      pixels:
+        serializedVersion: 2
+        x: 559
+        y: 523
+        width: 83
+        height: 69
+      fontSize: 48
+      rotation: 7
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0
+  - sprite: {fileID: 3047027826480910087, guid: a809389efec81564c8a1004886c3b40b, type: 3}
+    textureSize: {x: 1280, y: 720}
+    labels:
+    - key: button.start
+      korean: "\uC2DC\uC791"
+      pixels:
+        serializedVersion: 2
+        x: 750
+        y: 539
+        width: 250
+        height: 100
+      fontSize: 83
+      rotation: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0
+  - sprite: {fileID: 21300000, guid: ea9873b82eb6b5c44b0c8ea0d7c2c50d, type: 3}
+    textureSize: {x: 1920, y: 1080}
+    labels:
+    - key: command.count
+      korean: "\uC778\uC6D0\uC744 \uACC4\uC0B0\uD558\uB77C!"
+      pixels:
+        serializedVersion: 2
+        x: 260
+        y: 37
+        width: 1400
+        height: 160
+      fontSize: 150
+      rotation: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0.18
+    - key: board.heading
+      korean: "[ \uD604\uD669 ]"
+      pixels:
+        serializedVersion: 2
+        x: 278
+        y: 220
+        width: 225
+        height: 77
+      fontSize: 65
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: board.total
+      korean: "\uCD1D\uC6D0"
+      pixels:
+        serializedVersion: 2
+        x: 214
+        y: 330
+        width: 139
+        height: 79
+      fontSize: 59
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: board.leave
+      korean: "\uD734\uAC00"
+      pixels:
+        serializedVersion: 2
+        x: 214
+        y: 435
+        width: 139
+        height: 79
+      fontSize: 59
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: board.out
+      korean: "\uC678\uCD9C"
+      pixels:
+        serializedVersion: 2
+        x: 214
+        y: 540
+        width: 139
+        height: 79
+      fontSize: 59
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: board.hospital
+      korean: "\uD6C4\uC1A1"
+      pixels:
+        serializedVersion: 2
+        x: 214
+        y: 646
+        width: 139
+        height: 79
+      fontSize: 59
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: board.duty
+      korean: "\uB2F9\uC9C1"
+      pixels:
+        serializedVersion: 2
+        x: 214
+        y: 750
+        width: 139
+        height: 79
+      fontSize: 59
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: board.present
+      korean: "\uC810\uD638\uC778\uC6D0"
+      pixels:
+        serializedVersion: 2
+        x: 214
+        y: 869
+        width: 200
+        height: 79
+      fontSize: 59
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: unit.people
+      korean: "\uBA85"
+      pixels:
+        serializedVersion: 2
+        x: 553
+        y: 322
+        width: 65
+        height: 80
+      fontSize: 66
+      rotation: 0
+      color: {r: 0, g: 0, b: 1, a: 1}
+      outline: 0
+    - key: unit.people
+      korean: "\uBA85"
+      pixels:
+        serializedVersion: 2
+        x: 553
+        y: 427
+        width: 65
+        height: 80
+      fontSize: 66
+      rotation: 0
+      color: {r: 0, g: 0, b: 1, a: 1}
+      outline: 0
+    - key: unit.people
+      korean: "\uBA85"
+      pixels:
+        serializedVersion: 2
+        x: 553
+        y: 532
+        width: 65
+        height: 80
+      fontSize: 66
+      rotation: 0
+      color: {r: 0, g: 0, b: 1, a: 1}
+      outline: 0
+    - key: unit.people
+      korean: "\uBA85"
+      pixels:
+        serializedVersion: 2
+        x: 553
+        y: 637
+        width: 65
+        height: 80
+      fontSize: 66
+      rotation: 0
+      color: {r: 0, g: 0, b: 1, a: 1}
+      outline: 0
+    - key: unit.people
+      korean: "\uBA85"
+      pixels:
+        serializedVersion: 2
+        x: 553
+        y: 742
+        width: 65
+        height: 80
+      fontSize: 66
+      rotation: 0
+      color: {r: 0, g: 0, b: 1, a: 1}
+      outline: 0
+    - key: unit.people
+      korean: "\uBA85"
+      pixels:
+        serializedVersion: 2
+        x: 580
+        y: 878
+        width: 65
+        height: 80
+      fontSize: 66
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: button.submit
+      korean: "\uC81C\uCD9C"
+      pixels:
+        serializedVersion: 2
+        x: 1071
+        y: 874
+        width: 116
+        height: 74
+      fontSize: 60
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+  - sprite: {fileID: 21300000, guid: 88a70e7abc3c8684995f84d5a84d85e6, type: 3}
+    textureSize: {x: 1920, y: 1080}
+    labels:
+    - key: command.clean
+      korean: "\uC815\uB9AC\uC815\uB3C8\uD574\uB77C!"
+      pixels:
+        serializedVersion: 2
+        x: 260
+        y: 37
+        width: 1400
+        height: 160
+      fontSize: 150
+      rotation: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0.18
+  - sprite: {fileID: 21300000, guid: 5c3da08bd9b346e4bb3d52470507e9c9, type: 3}
+    textureSize: {x: 1920, y: 1080}
+    labels:
+    - key: command.duty
+      korean: "\uB208\uCE58\uAECF \uC878\uC544\uB77C!"
+      pixels:
+        serializedVersion: 2
+        x: 260
+        y: 37
+        width: 1400
+        height: 160
+      fontSize: 150
+      rotation: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0.18
+  - sprite: {fileID: 21300000, guid: 139740c1492894847abd0679d2410739, type: 3}
+    textureSize: {x: 1920, y: 1080}
+    labels:
+    - key: command.shell
+      korean: "\uD0C4\uD53C\uB97C \uC138\uC5B4\uB77C!"
+      pixels:
+        serializedVersion: 2
+        x: 260
+        y: 37
+        width: 1400
+        height: 160
+      fontSize: 150
+      rotation: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0.18
+    - key: unit.items
+      korean: "\uAC1C"
+      pixels:
+        serializedVersion: 2
+        x: 1509
+        y: 457
+        width: 80
+        height: 83
+      fontSize: 67
+      rotation: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0
+    - key: unit.items
+      korean: "\uAC1C"
+      pixels:
+        serializedVersion: 2
+        x: 1509
+        y: 607
+        width: 80
+        height: 83
+      fontSize: 67
+      rotation: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0
+    - key: unit.items
+      korean: "\uAC1C"
+      pixels:
+        serializedVersion: 2
+        x: 1509
+        y: 757
+        width: 80
+        height: 83
+      fontSize: 67
+      rotation: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0
+    - key: unit.items
+      korean: "\uAC1C"
+      pixels:
+        serializedVersion: 2
+        x: 1509
+        y: 907
+        width: 80
+        height: 83
+      fontSize: 67
+      rotation: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0
+  - sprite: {fileID: 21300000, guid: 866e3bdc735d62147aa2ae9090fc9c6d, type: 3}
+    textureSize: {x: 1920, y: 1080}
+    labels:
+    - key: command.mopp
+      korean: "\uB2E8\uACC4\uC5D0 \uB9DE\uAC8C \uCC29\uC6A9\uD574\uB77C!"
+      pixels:
+        serializedVersion: 2
+        x: 260
+        y: 37
+        width: 1400
+        height: 160
+      fontSize: 150
+      rotation: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0.18
+    - key: mopp.stage
+      korean: "\uB2E8\uACC4!"
+      pixels:
+        serializedVersion: 2
+        x: 260
+        y: 164
+        width: 275
+        height: 134
+      fontSize: 118
+      rotation: 8
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0
+    - key: mopp.gear
+      korean: "\uCC29\uC6A9 \uB2E8\uACC4"
+      pixels:
+        serializedVersion: 2
+        x: 1400
+        y: 50
+        width: 240
+        height: 72
+      fontSize: 55
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: mopp.suffix
+      korean: "\uB2E8\uACC4"
+      pixels:
+        serializedVersion: 2
+        x: 1179
+        y: 149
+        width: 76
+        height: 65
+      fontSize: 43
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: mopp.suffix
+      korean: "\uB2E8\uACC4"
+      pixels:
+        serializedVersion: 2
+        x: 1179
+        y: 237
+        width: 76
+        height: 65
+      fontSize: 43
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: mopp.suffix
+      korean: "\uB2E8\uACC4"
+      pixels:
+        serializedVersion: 2
+        x: 1179
+        y: 325
+        width: 76
+        height: 65
+      fontSize: 43
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: mopp.suffix
+      korean: "\uB2E8\uACC4"
+      pixels:
+        serializedVersion: 2
+        x: 1179
+        y: 413
+        width: 76
+        height: 65
+      fontSize: 43
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: mopp.alpha
+      korean: "\uC54C\uD30C"
+      pixels:
+        serializedVersion: 2
+        x: 1141
+        y: 496
+        width: 113
+        height: 66
+      fontSize: 44
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: button.done
+      korean: "\uC644\uB8CC"
+      pixels:
+        serializedVersion: 2
+        x: 462
+        y: 448
+        width: 188
+        height: 88
+      fontSize: 79
+      rotation: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0
+  - sprite: {fileID: 21300000, guid: 8da102f813575724889b077eff17a057, type: 3}
+    textureSize: {x: 1920, y: 1080}
+    labels:
+    - key: command.pushup
+      korean: "\uAC1C\uC218\uB97C \uCC44\uC6CC\uB77C!"
+      pixels:
+        serializedVersion: 2
+        x: 260
+        y: 37
+        width: 1400
+        height: 160
+      fontSize: 150
+      rotation: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0.18
+  - sprite: {fileID: 21300000, guid: c0c0126878da6ac429ea4471177ab61d, type: 3}
+    textureSize: {x: 1920, y: 1080}
+    labels:
+    - key: command.repair
+      korean: "\uB098\uC0AC\uB97C \uD480\uC5B4\uB77C!"
+      pixels:
+        serializedVersion: 2
+        x: 260
+        y: 37
+        width: 1400
+        height: 160
+      fontSize: 150
+      rotation: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0.18
+  - sprite: {fileID: 21300000, guid: 98f4d047759556f4c83d14a145798a2a, type: 3}
+    textureSize: {x: 1920, y: 1080}
+    labels:
+    - key: command.salute
+      korean: "\uAC04\uBD80\uC5D0\uAC8C\uB9CC \uACBD\uB840\uD574\uB77C!"
+      pixels:
+        serializedVersion: 2
+        x: 260
+        y: 37
+        width: 1400
+        height: 160
+      fontSize: 150
+      rotation: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0.18
+  - sprite: {fileID: 21300000, guid: 8229b6eb0ade43c4dae0233627fa7c23, type: 3}
+    textureSize: {x: 1920, y: 1080}
+    labels:
+    - key: command.shoot
+      korean: "\uBAA8\uB4E0 \uD45C\uC801\uC744 \uB9DE\uCDB0\uB77C!"
+      pixels:
+        serializedVersion: 2
+        x: 260
+        y: 37
+        width: 1400
+        height: 160
+      fontSize: 150
+      rotation: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0.18
+  - sprite: {fileID: 21300000, guid: 25173ddca3ff58e4f9d6c1c12b50ba79, type: 3}
+    textureSize: {x: 1920, y: 1080}
+    labels:
+    - key: command.song
+      korean: "\uAD70\uAC00\uB97C \uBD88\uB7EC\uB77C!"
+      pixels:
+        serializedVersion: 2
+        x: 260
+        y: 37
+        width: 1400
+        height: 160
+      fontSize: 150
+      rotation: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0.18
+    - key: lyrics.1
+      korean: "\uC0AC\uB098\uC774\uB85C \uD0DC\uC5B4\uB098\uC11C \uD560 \uC77C\uB3C4\n\uB9CE\uB2E4\uB9CC"
+      pixels:
+        serializedVersion: 2
+        x: 139
+        y: 482
+        width: 652
+        height: 125
+      fontSize: 55.5
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: lyrics.2
+      korean: "\uC804\uD22C\uC640 \uC804\uD22C \uC18D\uC5D0 \uB9FA\uC5B4\uC9C4\n\uC804\uC6B0\uC57C"
+      pixels:
+        serializedVersion: 2
+        x: 1003
+        y: 482
+        width: 652
+        height: 125
+      fontSize: 55.5
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+    - key: lyrics.3
+      korean: "\uB108\uC640 \uB098 \uB098\uB77C\uC9C0\uD0A4\uB294 \uC601\uAD11\uC5D0\n\uC0B4\uC558\uB2E4"
+      pixels:
+        serializedVersion: 2
+        x: 139
+        y: 737
+        width: 652
+        height: 125
+      fontSize: 55.5
+      rotation: 0
+      color: {r: 0, g: 0, b: 0, a: 1}
+      outline: 0
+  - sprite: {fileID: 21300000, guid: 4887649eb2d729e49b74c37b420168e4, type: 3}
+    textureSize: {x: 1920, y: 1080}
+    labels:
+    - key: command.tccc
+      korean: "\uC9C0\uD608\uD574\uB77C!"
+      pixels:
+        serializedVersion: 2
+        x: 260
+        y: 37
+        width: 1400
+        height: 160
+      fontSize: 150
+      rotation: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0.18
+  - sprite: {fileID: 21300000, guid: 6d93e61ff21bc1f4ab00bfeb92d5f1e8, type: 3}
+    textureSize: {x: 1920, y: 1080}
+    labels:
+    - key: command.walk
+      korean: "\uC67C\uBC1C\uC744 \uB9DE\uCDB0\uB77C!"
+      pixels:
+        serializedVersion: 2
+        x: 260
+        y: 37
+        width: 1400
+        height: 160
+      fontSize: 150
+      rotation: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0.18
+  - sprite: {fileID: -4561337439572616490, guid: a4491a3ff6e3e4242948084ce06fec50, type: 3}
+    textureSize: {x: 1920, y: 1080}
+    labels:
+    - key: rank.private
+      korean: "\uC774\uBCD1"
+      pixels:
+        serializedVersion: 2
+        x: 246.5
+        y: 55
+        width: 150
+        height: 90
+      fontSize: 53
+      rotation: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0
+    - key: button.routine
+      korean: "\uC77C\uACFC \uC2DC\uC791"
+      pixels:
+        serializedVersion: 2
+        x: 1260
+        y: 797.5
+        width: 460
+        height: 180
+      fontSize: 96
+      rotation: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0
+  - sprite: {fileID: 8510081682312968587, guid: ec4eec60ff413d741b2ccc98e183250f, type: 3}
+    textureSize: {x: 1920, y: 1080}
+    labels:
+    - key: rank.private
+      korean: "\uC774\uBCD1"
+      pixels:
+        serializedVersion: 2
+        x: 246.5
+        y: 55
+        width: 150
+        height: 90
+      fontSize: 53
+      rotation: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0
+    - key: button.promotion
+      korean: "\uC9C4\uAE09 \uC2EC\uC0AC"
+      pixels:
+        serializedVersion: 2
+        x: 1230
+        y: 797.5
+        width: 500
+        height: 180
+      fontSize: 94
+      rotation: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0
+  - sprite: {fileID: 781397649938078608, guid: 7b1edad50531c014fb7f1f4e1d763dbd, type: 3}
+    textureSize: {x: 1920, y: 1080}
+    labels:
+    - key: button.discharge
+      korean: "\uC804\uC5ED \uC2EC\uC0AC"
+      pixels:
+        serializedVersion: 2
+        x: 1260
+        y: 801
+        width: 450
+        height: 180
+      fontSize: 96
+      rotation: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      outline: 0
+  translations:
+  - key: certificate.title
+    language: ko
+    value: "\uC804 \uC5ED \uC99D"
+  - key: certificate.title
+    language: en
+    value: DISCHARGE CERTIFICATE
+  - key: certificate.title
+    language: ja
+    value: "\u9664\u968A\u8A3C\u660E\u66F8"
+  - key: certificate.title
+    language: zh
+    value: "\u9000\u4F0D\u8BC1"
+  - key: certificate.subtitle
+    language: ko
+    value: "(\uAD70 \uACBD\uB825\uC99D\uBA85\uC11C)"
+  - key: certificate.subtitle
+    language: en
+    value: (Military Service Record)
+  - key: certificate.subtitle
+    language: ja
+    value: "\uFF08\u5175\u5F79\u7D4C\u6B74\u8A3C\u660E\u66F8\uFF09"
+  - key: certificate.subtitle
+    language: zh
+    value: "\uFF08\u670D\u5F79\u7ECF\u5386\u8BC1\u660E\uFF09"
+  - key: certificate.months
+    language: ko
+    value: "\uBCF5\uBB34\uAC1C\uC6D4"
+  - key: certificate.months
+    language: en
+    value: Service months
+  - key: certificate.months
+    language: ja
+    value: "\u670D\u52D9\u6708\u6570"
+  - key: certificate.months
+    language: zh
+    value: "\u670D\u5F79\u6708\u6570"
+  - key: certificate.records
+    language: ko
+    value: "\uBBF8\uB2C8\uAC8C\uC784\n\uAE30\uB85D"
+  - key: certificate.records
+    language: en
+    value: 'Minigame
+
+      record'
+  - key: certificate.records
+    language: ja
+    value: "\u30DF\u30CB\u30B2\u30FC\u30E0\n\u8A18\u9332"
+  - key: certificate.records
+    language: zh
+    value: "\u5C0F\u6E38\u620F\n\u8BB0\u5F55"
+  - key: certificate.success
+    language: ko
+    value: "\uC131\uACF5 \uD69F\uC218"
+  - key: certificate.success
+    language: en
+    value: Successes
+  - key: certificate.success
+    language: ja
+    value: "\u6210\u529F\u56DE\u6570"
+  - key: certificate.success
+    language: zh
+    value: "\u6210\u529F\u6B21\u6570"
+  - key: certificate.failure
+    language: ko
+    value: "\uC2E4\uD328 \uD69F\uC218"
+  - key: certificate.failure
+    language: en
+    value: Failures
+  - key: certificate.failure
+    language: ja
+    value: "\u5931\u6557\u56DE\u6570"
+  - key: certificate.failure
+    language: zh
+    value: "\u5931\u8D25\u6B21\u6570"
+  - key: certificate.grade
+    language: ko
+    value: "\uB4F1\uAE09"
+  - key: certificate.grade
+    language: en
+    value: Grade
+  - key: certificate.grade
+    language: ja
+    value: "\u8A55\u4FA1"
+  - key: certificate.grade
+    language: zh
+    value: "\u8BC4\u7EA7"
+  - key: certificate.summary
+    language: ko
+    value: "\uCD1D\uD3C9"
+  - key: certificate.summary
+    language: en
+    value: Summary
+  - key: certificate.summary
+    language: ja
+    value: "\u7DCF\u8A55"
+  - key: certificate.summary
+    language: zh
+    value: "\u603B\u8BC4"
+  - key: board.heading
+    language: ko
+    value: "[ \uD604\uD669 ]"
+  - key: board.heading
+    language: en
+    value: '[ STATUS ]'
+  - key: board.heading
+    language: ja
+    value: "[ \u73FE\u6CC1 ]"
+  - key: board.heading
+    language: zh
+    value: "[ \u4EBA\u5458\u72B6\u51B5 ]"
+  - key: board.total
+    language: ko
+    value: "\uCD1D\uC6D0"
+  - key: board.total
+    language: en
+    value: Total
+  - key: board.total
+    language: ja
+    value: "\u7DCF\u54E1"
+  - key: board.total
+    language: zh
+    value: "\u603B\u4EBA\u6570"
+  - key: board.leave
+    language: ko
+    value: "\uD734\uAC00"
+  - key: board.leave
+    language: en
+    value: Leave
+  - key: board.leave
+    language: ja
+    value: "\u4F11\u6687"
+  - key: board.leave
+    language: zh
+    value: "\u4F11\u5047"
+  - key: board.out
+    language: ko
+    value: "\uC678\uCD9C"
+  - key: board.out
+    language: en
+    value: Out
+  - key: board.out
+    language: ja
+    value: "\u5916\u51FA"
+  - key: board.out
+    language: zh
+    value: "\u5916\u51FA"
+  - key: board.hospital
+    language: ko
+    value: "\uD6C4\uC1A1"
+  - key: board.hospital
+    language: en
+    value: Medical
+  - key: board.hospital
+    language: ja
+    value: "\u5F8C\u9001"
+  - key: board.hospital
+    language: zh
+    value: "\u9001\u533B"
+  - key: board.duty
+    language: ko
+    value: "\uB2F9\uC9C1"
+  - key: board.duty
+    language: en
+    value: Duty
+  - key: board.duty
+    language: ja
+    value: "\u5F53\u76F4"
+  - key: board.duty
+    language: zh
+    value: "\u503C\u52E4"
+  - key: board.present
+    language: ko
+    value: "\uC810\uD638\uC778\uC6D0"
+  - key: board.present
+    language: en
+    value: Present
+  - key: board.present
+    language: ja
+    value: "\u70B9\u547C\u4EBA\u54E1"
+  - key: board.present
+    language: zh
+    value: "\u70B9\u540D\u4EBA\u6570"
+  - key: unit.people
+    language: ko
+    value: "\uBA85"
+  - key: unit.people
+    language: en
+    value: pers.
+  - key: unit.people
+    language: ja
+    value: "\u540D"
+  - key: unit.people
+    language: zh
+    value: "\u4EBA"
+  - key: mopp.stage
+    language: ko
+    value: "\uB2E8\uACC4!"
+  - key: mopp.stage
+    language: en
+    value: LEVEL!
+  - key: mopp.stage
+    language: ja
+    value: "\u6BB5\u968E\uFF01"
+  - key: mopp.stage
+    language: zh
+    value: "\u7EA7\u522B\uFF01"
+  - key: mopp.gear
+    language: ko
+    value: "\uCC29\uC6A9 \uB2E8\uACC4"
+  - key: mopp.gear
+    language: en
+    value: GEAR LEVEL
+  - key: mopp.gear
+    language: ja
+    value: "\u7740\u7528\u6BB5\u968E"
+  - key: mopp.gear
+    language: zh
+    value: "\u7A7F\u6234\u7B49\u7EA7"
+  - key: mopp.suffix
+    language: ko
+    value: "\uB2E8\uACC4"
+  - key: mopp.suffix
+    language: en
+    value: lvl.
+  - key: mopp.suffix
+    language: ja
+    value: "\u6BB5\u968E"
+  - key: mopp.suffix
+    language: zh
+    value: "\u7EA7"
+  - key: mopp.alpha
+    language: ko
+    value: "\uC54C\uD30C"
+  - key: mopp.alpha
+    language: en
+    value: Alpha
+  - key: mopp.alpha
+    language: ja
+    value: "\u30A2\u30EB\u30D5\u30A1"
+  - key: mopp.alpha
+    language: zh
+    value: "\u963F\u5C14\u6CD5"
+  - key: news.breaking
+    language: ko
+    value: "\uC18D\uBCF4"
+  - key: news.breaking
+    language: en
+    value: BREAKING
+  - key: news.breaking
+    language: ja
+    value: "\u901F\u5831"
+  - key: news.breaking
+    language: zh
+    value: "\u5FEB\u8BAF"
+  - key: news.headline
+    language: ko
+    value: "\uC815\uBD80, \uAD70 \uC0AC\uAE30 \uC99D\uAC15 \uC704\uD574\n\u2018\uC804\uC5ED
+      \uC131\uACFC\uC81C\u2019\n\uB3C4\uC785 \uBC1C\uD45C"
+  - key: news.headline
+    language: en
+    value: 'Government announces
+
+      merit-based discharge
+
+      to boost troop
+      morale'
+  - key: news.headline
+    language: ja
+    value: "\u653F\u5E9C\u3001\u58EB\u6C17\u5411\u4E0A\u306E\u305F\u3081\n\u300C\u9664\u968A\u6210\u679C\u5236\u5EA6\u300D\u306E\n\u5C0E\u5165\u3092\u767A\u8868"
+  - key: news.headline
+    language: zh
+    value: "\u653F\u5E9C\u4E3A\u63D0\u9AD8\u519B\u961F\u58EB\u6C14\n\u5BA3\u5E03\u5F15\u5165\n\u201C\u9000\u4F0D\u7EE9\u6548\u5236\u5EA6\u201D"
+  - key: news.consequence
+    language: ko
+    value: "\uC870\uAE30\uC804\uC5ED \uD558\uAC70\uB098,\n\uC9C0\uC5F0\uC804\uC5ED\uD560
+      \uC218 \uC788\uC5B4"
+  - key: news.consequence
+    language: en
+    value: 'You may leave early,
+
+      or serve longer.'
+  - key: news.consequence
+    language: ja
+    value: "\u65E9\u671F\u9664\u968A\u3082\u3001\n\u5175\u5F79\u5EF6\u9577\u3082\u3042\u308A\u5F97\u308B"
+  - key: news.consequence
+    language: zh
+    value: "\u53EF\u80FD\u63D0\u524D\u9000\u4F0D\uFF0C\n\u4E5F\u53EF\u80FD\u5EF6\u8FDF\u9000\u4F0D"
+  - key: story.early
+    language: ko
+    value: "\uC870\uAE30"
+  - key: story.early
+    language: en
+    value: EARLY
+  - key: story.early
+    language: ja
+    value: "\u65E9\u671F"
+  - key: story.early
+    language: zh
+    value: "\u63D0\u524D"
+  - key: story.discharge
+    language: ko
+    value: "\uC804\uC5ED"
+  - key: story.discharge
+    language: en
+    value: OUT
+  - key: story.discharge
+    language: ja
+    value: "\u9664\u968A"
+  - key: story.discharge
+    language: zh
+    value: "\u9000\u4F0D"
+  - key: title.discharge
+    language: ko
+    value: "\uC804\uC5ED,"
+  - key: title.discharge
+    language: en
+    value: DISCHARGE,
+  - key: title.discharge
+    language: ja
+    value: "\u9664\u968A\u3001"
+  - key: title.discharge
+    language: zh
+    value: "\u9000\u4F0D\uFF0C"
+  - key: title.question
+    language: ko
+    value: "\uD560 \uAC70\uC57C \uB9D0 \uAC70\uC57C?"
+  - key: title.question
+    language: en
+    value: WILL YOU MAKE IT?
+  - key: title.question
+    language: ja
+    value: "\u3067\u304D\u308B\uFF1F\u3067\u304D\u306A\u3044\uFF1F"
+  - key: title.question
+    language: zh
+    value: "\u4F60\u80FD\u505A\u5230\u5417\uFF1F"
+  - key: title.subtitle
+    language: ko
+    value: "\uAD70\uB300 \uD0C8\uCD9C \uC2DC\uBBAC\uB808\uC774\uC158"
+  - key: title.subtitle
+    language: en
+    value: MILITARY ESCAPE SIMULATOR
+  - key: title.subtitle
+    language: ja
+    value: "\u8ECD\u968A\u8131\u51FA\u30B7\u30DF\u30E5\u30EC\u30FC\u30B7\u30E7\u30F3"
+  - key: title.subtitle
+    language: zh
+    value: "\u519B\u961F\u9003\u8131\u6A21\u62DF\u5668"
+  - key: button.start
+    language: ko
+    value: "\uC2DC\uC791"
+  - key: button.start
+    language: en
+    value: START
+  - key: button.start
+    language: ja
+    value: "\u958B\u59CB"
+  - key: button.start
+    language: zh
+    value: "\u5F00\u59CB"
+  - key: command.count
+    language: ko
+    value: "\uC778\uC6D0\uC744 \uACC4\uC0B0\uD558\uB77C!"
+  - key: command.count
+    language: en
+    value: COUNT THE PERSONNEL!
+  - key: command.count
+    language: ja
+    value: "\u4EBA\u6570\u3092\u8A08\u7B97\u305B\u3088\uFF01"
+  - key: command.count
+    language: zh
+    value: "\u8BA1\u7B97\u4EBA\u6570\uFF01"
+  - key: command.clean
+    language: ko
+    value: "\uC815\uB9AC\uC815\uB3C8\uD574\uB77C!"
+  - key: command.clean
+    language: en
+    value: TIDY UP!
+  - key: command.clean
+    language: ja
+    value: "\u6574\u7406\u6574\u9813\u305B\u3088\uFF01"
+  - key: command.clean
+    language: zh
+    value: "\u6574\u7406\u5185\u52A1\uFF01"
+  - key: command.duty
+    language: ko
+    value: "\uB208\uCE58\uAECF \uC878\uC544\uB77C!"
+  - key: command.duty
+    language: en
+    value: NAP WITHOUT GETTING CAUGHT!
+  - key: command.duty
+    language: ja
+    value: "\u6C17\u3065\u304B\u308C\u305A\u306B\u5C45\u7720\u308A\u305B\u3088\uFF01"
+  - key: command.duty
+    language: zh
+    value: "\u522B\u88AB\u53D1\u73B0\u6253\u778C\u7761\uFF01"
+  - key: command.shell
+    language: ko
+    value: "\uD0C4\uD53C\uB97C \uC138\uC5B4\uB77C!"
+  - key: command.shell
+    language: en
+    value: COUNT THE SHELL CASINGS!
+  - key: command.shell
+    language: ja
+    value: "\u85AC\u83A2\u3092\u6570\u3048\u3088\uFF01"
+  - key: command.shell
+    language: zh
+    value: "\u6570\u51FA\u5F39\u58F3\uFF01"
+  - key: command.mopp
+    language: ko
+    value: "\uB2E8\uACC4\uC5D0 \uB9DE\uAC8C \uCC29\uC6A9\uD574\uB77C!"
+  - key: command.mopp
+    language: en
+    value: EQUIP THE CORRECT GEAR!
+  - key: command.mopp
+    language: ja
+    value: "\u6BB5\u968E\u306B\u5408\u308F\u305B\u3066\u7740\u7528\u305B\u3088\uFF01"
+  - key: command.mopp
+    language: zh
+    value: "\u6309\u7B49\u7EA7\u7A7F\u6234\u88C5\u5907\uFF01"
+  - key: command.pushup
+    language: ko
+    value: "\uAC1C\uC218\uB97C \uCC44\uC6CC\uB77C!"
+  - key: command.pushup
+    language: en
+    value: COMPLETE THE REPS!
+  - key: command.pushup
+    language: ja
+    value: "\u898F\u5B9A\u56DE\u6570\u3092\u3053\u306A\u305B\uFF01"
+  - key: command.pushup
+    language: zh
+    value: "\u5B8C\u6210\u89C4\u5B9A\u6B21\u6570\uFF01"
+  - key: command.repair
+    language: ko
+    value: "\uB098\uC0AC\uB97C \uD480\uC5B4\uB77C!"
+  - key: command.repair
+    language: en
+    value: REMOVE THE SCREWS!
+  - key: command.repair
+    language: ja
+    value: "\u30CD\u30B8\u3092\u5916\u305B\uFF01"
+  - key: command.repair
+    language: zh
+    value: "\u62E7\u4E0B\u87BA\u4E1D\uFF01"
+  - key: command.salute
+    language: ko
+    value: "\uAC04\uBD80\uC5D0\uAC8C\uB9CC \uACBD\uB840\uD574\uB77C!"
+  - key: command.salute
+    language: en
+    value: SALUTE SUPERIORS ONLY!
+  - key: command.salute
+    language: ja
+    value: "\u5E79\u90E8\u306B\u3060\u3051\u656C\u793C\u305B\u3088\uFF01"
+  - key: command.salute
+    language: zh
+    value: "\u53EA\u5411\u5E72\u90E8\u656C\u793C\uFF01"
+  - key: command.shoot
+    language: ko
+    value: "\uBAA8\uB4E0 \uD45C\uC801\uC744 \uB9DE\uCDB0\uB77C!"
+  - key: command.shoot
+    language: en
+    value: HIT EVERY TARGET!
+  - key: command.shoot
+    language: ja
+    value: "\u3059\u3079\u3066\u306E\u6A19\u7684\u3092\u6483\u3066\uFF01"
+  - key: command.shoot
+    language: zh
+    value: "\u51FB\u4E2D\u6240\u6709\u76EE\u6807\uFF01"
+  - key: command.song
+    language: ko
+    value: "\uAD70\uAC00\uB97C \uBD88\uB7EC\uB77C!"
+  - key: command.song
+    language: en
+    value: SING THE MILITARY SONG!
+  - key: command.song
+    language: ja
+    value: "\u8ECD\u6B4C\u3092\u6B4C\u3048\uFF01"
+  - key: command.song
+    language: zh
+    value: "\u5531\u51FA\u519B\u6B4C\uFF01"
+  - key: command.tccc
+    language: ko
+    value: "\uC9C0\uD608\uD574\uB77C!"
+  - key: command.tccc
+    language: en
+    value: STOP THE BLEEDING!
+  - key: command.tccc
+    language: ja
+    value: "\u6B62\u8840\u305B\u3088\uFF01"
+  - key: command.tccc
+    language: zh
+    value: "\u7ACB\u5373\u6B62\u8840\uFF01"
+  - key: command.walk
+    language: ko
+    value: "\uC67C\uBC1C\uC744 \uB9DE\uCDB0\uB77C!"
+  - key: command.walk
+    language: en
+    value: MATCH THE LEFT STEP!
+  - key: command.walk
+    language: ja
+    value: "\u5DE6\u8DB3\u3092\u5408\u308F\u305B\u308D\uFF01"
+  - key: command.walk
+    language: zh
+    value: "\u8DDF\u4E0A\u5DE6\u811A\u6B65\u4F10\uFF01"
+  - key: button.submit
+    language: ko
+    value: "\uC81C\uCD9C"
+  - key: button.submit
+    language: en
+    value: SUBMIT
+  - key: button.submit
+    language: ja
+    value: "\u6C7A\u5B9A"
+  - key: button.submit
+    language: zh
+    value: "\u63D0\u4EA4"
+  - key: unit.items
+    language: ko
+    value: "\uAC1C"
+  - key: unit.items
+    language: en
+    value: pcs.
+  - key: unit.items
+    language: ja
+    value: "\u500B"
+  - key: unit.items
+    language: zh
+    value: "\u4E2A"
+  - key: button.done
+    language: ko
+    value: "\uC644\uB8CC"
+  - key: button.done
+    language: en
+    value: DONE
+  - key: button.done
+    language: ja
+    value: "\u5B8C\u4E86"
+  - key: button.done
+    language: zh
+    value: "\u5B8C\u6210"
+  - key: lyrics.1
+    language: ko
+    value: "\uC0AC\uB098\uC774\uB85C \uD0DC\uC5B4\uB098\uC11C \uD560 \uC77C\uB3C4\n\uB9CE\uB2E4\uB9CC"
+  - key: lyrics.1
+    language: en
+    value: 'Born a man, there are
+
+      many things to do'
+  - key: lyrics.1
+    language: ja
+    value: "\u7537\u306B\u751F\u307E\u308C\u3066\u3001\u3084\u308B\u3079\u304D\u3053\u3068\u306F\n\u591A\u3044\u3051\u308C\u3069"
+  - key: lyrics.1
+    language: zh
+    value: "\u751F\u4E3A\u7537\u513F\uFF0C\n\u867D\u6709\u8BB8\u591A\u4E8B\u8981\u505A"
+  - key: lyrics.2
+    language: ko
+    value: "\uC804\uD22C\uC640 \uC804\uD22C \uC18D\uC5D0 \uB9FA\uC5B4\uC9C4\n\uC804\uC6B0\uC57C"
+  - key: lyrics.2
+    language: en
+    value: 'Comrade, our bond was forged
+
+      through battle after battle'
+  - key: lyrics.2
+    language: ja
+    value: "\u6226\u3044\u306E\u4E2D\u3067\u7D50\u3070\u308C\u305F\n\u6226\u53CB\u3088"
+  - key: lyrics.2
+    language: zh
+    value: "\u5728\u4E00\u6B21\u6B21\u6218\u6597\u4E2D\n\u7ED3\u4E0B\u60C5\u8C0A\u7684\u6218\u53CB\u554A"
+  - key: lyrics.3
+    language: ko
+    value: "\uB108\uC640 \uB098 \uB098\uB77C\uC9C0\uD0A4\uB294 \uC601\uAD11\uC5D0\n\uC0B4\uC558\uB2E4"
+  - key: lyrics.3
+    language: en
+    value: 'You and I lived for the honor
+
+      of defending our country'
+  - key: lyrics.3
+    language: ja
+    value: "\u541B\u3068\u50D5\u306F\u56FD\u3092\u5B88\u308B\n\u6804\u5149\u306B\u751F\u304D\u305F"
+  - key: lyrics.3
+    language: zh
+    value: "\u4F60\u6211\u4E3A\u4FDD\u536B\u7956\u56FD\u7684\n\u8363\u8000\u800C\u6D3B"
+  - key: rank.private
+    language: ko
+    value: "\uC774\uBCD1"
+  - key: rank.private
+    language: en
+    value: PRIVATE
+  - key: rank.private
+    language: ja
+    value: "\u4E8C\u7B49\u5175"
+  - key: rank.private
+    language: zh
+    value: "\u4E8C\u7B49\u5175"
+  - key: button.routine
+    language: ko
+    value: "\uC77C\uACFC \uC2DC\uC791"
+  - key: button.routine
+    language: en
+    value: START DUTY
+  - key: button.routine
+    language: ja
+    value: "\u65E5\u8AB2\u3092\u958B\u59CB"
+  - key: button.routine
+    language: zh
+    value: "\u5F00\u59CB\u65E5\u7A0B"
+  - key: button.promotion
+    language: ko
+    value: "\uC9C4\uAE09 \uC2EC\uC0AC"
+  - key: button.promotion
+    language: en
+    value: PROMOTION EXAM
+  - key: button.promotion
+    language: ja
+    value: "\u6607\u7D1A\u8A66\u9A13"
+  - key: button.promotion
+    language: zh
+    value: "\u664B\u5347\u8003\u6838"
+  - key: button.discharge
+    language: ko
+    value: "\uC804\uC5ED \uC2EC\uC0AC"
+  - key: button.discharge
+    language: en
+    value: DISCHARGE EXAM
+  - key: button.discharge
+    language: ja
+    value: "\u9664\u968A\u8A66\u9A13"
+  - key: button.discharge
+    language: zh
+    value: "\u9000\u4F0D\u8003\u6838"
+  - key: language.heading
+    language: ko
+    value: "\uC5B8\uC5B4"
+  - key: language.heading
+    language: en
+    value: Language
+  - key: language.heading
+    language: ja
+    value: "\u8A00\u8A9E"
+  - key: language.heading
+    language: zh
+    value: "\u8BED\u8A00"
